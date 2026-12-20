@@ -1,6 +1,7 @@
 # MuleLens — Cross-Bank Mule Network Detection (`FIN06`)
 
 > **DECODEP HACKDAY 2.0** · Track: **FinTech for Social Good** · Problem ID: **`FIN06`**  
+> **Live App:** [https://mulelens.vercel.app/](https://mulelens.vercel.app/) · **Interactive Slides:** [https://mulelens.vercel.app/slides.html](https://mulelens.vercel.app/slides.html)  
 > **Disclaimer:** 100% synthetic dummy accounts, institutions, and transactions. Zero real PII, credentials, or funds. Public industry stats (RBI, NPCI, I4C) are cited strictly on Slides 1, 5 & 6.
 
 MuleLens is a privacy-preserving, explainable cross-bank graph intelligence console that separates **coordinated mule rings** (rapid layering, circular wash loops, sub-₹1L structuring, dormant wakeups, stealth daytime evaders) from **legitimate high-volume hubs** (retail merchants, corporate payroll, marketplace escrow) — **without exposing raw customer identities across banks.**
