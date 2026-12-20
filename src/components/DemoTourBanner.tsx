@@ -14,8 +14,8 @@ export const TOUR_STEPS: TourStep[] = [
   },
   {
     badge: 'STEP 2 OF 4 · OUR SOLUTION',
-    title: 'All 5 Banks Connect — Zero Names Shared',
-    body: 'Banks share only scrambled ID codes (no customer names or balances). Suddenly the entire 5-bank scam trail lights up red from Victim to ATM Exit.',
+    title: 'All 5 Banks Connect — Pseudonymised Tokens',
+    body: 'Banks share only pseudonymised token hashes (no customer names or raw balances). Suddenly the entire 5-bank scam trail lights up red from Victim to ATM Exit.',
   },
   {
     badge: 'STEP 3 OF 4 · SMART ACTION',

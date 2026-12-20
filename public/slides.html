@@ -6,38 +6,37 @@
   <title>MuleLens (FIN06) — Official 7-Slide Pitch Deck</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #050a14;
-      --bg-2: #0a1222;
-      --card: rgba(15, 25, 44, 0.86);
-      --card-solid: #0d1628;
-      --line: rgba(148, 163, 184, 0.16);
-      --line-strong: rgba(148, 163, 184, 0.28);
+      --bg: #070d19;
+      --card: rgba(17, 27, 46, 0.94);
+      --surface: #0f1b30;
+      --line: rgba(148, 163, 184, 0.24);
+      --line-strong: rgba(148, 163, 184, 0.36);
       --white: #f8fafc;
-      --slate: #cbd5e1;
-      --muted: #94a3b8;
-      --dim: #64748b;
+      --body: #e2e8f0;
+      --muted: #cbd5e1;
+      --subtle: #94a3b8;
       --sky: #38bdf8;
       --emerald: #10b981;
       --emerald-l: #34d399;
-      --red: #f43f5e;
-      --amber: #f59e0b;
-      --violet: #a78bfa;
+      --red: #fb7185;
+      --amber: #fbbf24;
+      --violet: #c4b5fd;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      background: #02050b;
+      background: #030712;
       color: var(--white);
       font-family: 'DM Sans', 'Segoe UI', system-ui, sans-serif;
       display: flex;
       flex-direction: column;
       align-items: center;
       min-height: 100vh;
-      padding: 18px;
+      padding: 16px;
     }
 
     .hud {
@@ -50,199 +49,164 @@
       font-size: 12px;
       color: var(--muted);
     }
-
     .hud-btns { display: flex; gap: 8px; align-items: center; }
     .btn {
-      background: #0f172a;
+      background: #111b2e;
       color: var(--white);
-      border: 1px solid #334155;
+      border: 1px solid #475569;
       padding: 7px 14px;
       border-radius: 8px;
       font-family: inherit;
-      font-size: 11.5px;
+      font-size: 12px;
       cursor: pointer;
     }
     .btn:hover { border-color: var(--sky); color: var(--sky); }
     .btn-primary { background: var(--sky); color: #020617; border-color: var(--sky); font-weight: 700; }
-    .btn-primary:hover { background: #7dd3fc; color: #020617; }
 
-    .deck { width: min(1280px, 100%); display: flex; flex-direction: column; gap: 24px; }
+    .deck { width: min(1280px, 100%); }
 
     .slide {
       width: 100%;
       aspect-ratio: 16 / 9;
       background:
-        radial-gradient(900px 480px at 88% 8%, rgba(56, 189, 248, 0.10), transparent 60%),
-        radial-gradient(700px 420px at 8% 95%, rgba(16, 185, 129, 0.08), transparent 60%),
-        linear-gradient(155deg, #060c18 0%, #0a1222 52%, #050a14 100%);
+        radial-gradient(880px 440px at 90% 6%, rgba(56, 189, 248, 0.11), transparent 60%),
+        radial-gradient(660px 400px at 8% 96%, rgba(16, 185, 129, 0.08), transparent 60%),
+        linear-gradient(155deg, #070d19 0%, #0d1629 55%, #070d19 100%);
       border: 1px solid var(--line-strong);
-      border-radius: 18px;
-      padding: 36px 50px 26px;
+      border-radius: 16px;
+      padding: 34px 46px 24px;
       display: none;
       flex-direction: column;
       justify-content: space-between;
       position: relative;
       overflow: hidden;
-      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.72);
     }
-
-    .slide::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(rgba(148, 163, 184, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(148, 163, 184, 0.03) 1px, transparent 1px);
-      background-size: 44px 44px;
-      pointer-events: none;
-    }
-
     .slide.active { display: flex; }
 
-    /* Top structural bar */
-    .slide-top-accent {
+    .top-bar {
       position: absolute;
       top: 0; left: 0; right: 0;
-      height: 4px;
+      height: 5px;
       background: linear-gradient(90deg, var(--sky), var(--emerald), var(--violet));
     }
 
-    .hdr { position: relative; z-index: 2; }
     .hdr-meta {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 10px;
+      margin-bottom: 9px;
     }
     .kicker {
       display: inline-flex;
       align-items: center;
       gap: 7px;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 10.5px;
-      font-weight: 600;
-      letter-spacing: 0.1em;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      padding: 4px 11px;
+      padding: 4px 12px;
       border-radius: 999px;
-      background: rgba(15, 25, 44, 0.9);
+      background: #0f1b30;
       border: 1px solid currentColor;
     }
     .kicker .dot { width: 6px; height: 6px; border-radius: 999px; background: currentColor; }
-    .page-badge {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10.5px;
-      color: var(--muted);
-      letter-spacing: 0.06em;
-    }
+    .pg-tag { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted); }
+
     h1 {
       font-family: 'Space Grotesk', 'Segoe UI', sans-serif;
-      font-size: 32px;
+      font-size: 31px;
       font-weight: 700;
-      line-height: 1.12;
-      letter-spacing: -0.025em;
+      line-height: 1.13;
+      letter-spacing: -0.02em;
       color: var(--white);
-      max-width: 1080px;
     }
-    .subtitle {
-      font-size: 14px;
-      color: var(--muted);
-      margin-top: 6px;
-      max-width: 900px;
-    }
+    .sub { font-size: 14px; color: var(--muted); margin-top: 6px; line-height: 1.38; }
 
     .body {
-      position: relative;
-      z-index: 2;
       flex: 1;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      margin: 16px 0 12px;
+      gap: 14px;
+      margin: 14px 0 10px;
       min-height: 0;
     }
 
     .panel {
       background: var(--card);
       border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 18px 20px;
-      position: relative;
+      border-radius: 13px;
+      padding: 16px 19px;
     }
-    .panel-title {
+    .p-hdr {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 10px;
+      font-size: 10.5px;
       font-weight: 700;
-      letter-spacing: 0.09em;
+      letter-spacing: 0.07em;
       text-transform: uppercase;
       color: var(--muted);
       margin-bottom: 10px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
     }
     .chip {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 9px;
-      padding: 2px 7px;
+      font-size: 9.5px;
+      padding: 2px 8px;
       border-radius: 999px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-    }
-    .chip-real { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.4); }
-    .chip-sim { background: rgba(56, 189, 248, 0.14); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.4); }
-
-    .big-num {
-      font-family: 'Space Grotesk', sans-serif;
       font-weight: 700;
-      line-height: 1;
-      letter-spacing: -0.03em;
+      white-space: nowrap;
     }
+    .chip-real { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.5); }
+    .chip-sim { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.5); }
+    .chip-est { background: rgba(251, 191, 36, 0.18); color: #fde68a; border: 1px solid rgba(251, 191, 36, 0.5); }
+
+    .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .g3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .g4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .g-13-9 { display: grid; grid-template-columns: 1.32fr 1fr; gap: 16px; }
+    .g-11-12 { display: grid; grid-template-columns: 1fr 1.12fr; gap: 16px; }
+
+    .kpi-v { font-family: 'Space Grotesk', sans-serif; font-size: 29px; font-weight: 700; line-height: 1.05; }
+    .kpi-d { font-size: 12px; color: var(--body); margin-top: 5px; line-height: 1.3; }
     .mono { font-family: 'JetBrains Mono', monospace; }
 
-    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: stretch; }
-    .row-12-8 { display: grid; grid-template-columns: 1.38fr 1fr; gap: 18px; align-items: stretch; }
-    .row-8-12 { display: grid; grid-template-columns: 1fr 1.32fr; gap: 18px; align-items: stretch; }
-    .row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    .row-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    ul.clean { list-style: none; display: grid; gap: 9px; font-size: 13px; color: var(--body); line-height: 1.42; }
+    ul.clean li { display: flex; gap: 9px; align-items: flex-start; }
+    ul.clean .b { width: 7px; height: 7px; border-radius: 999px; margin-top: 6px; flex-shrink: 0; }
 
-    .feat-list { list-style: none; display: grid; gap: 9px; font-size: 12.5px; color: var(--slate); line-height: 1.4; }
-    .feat-list li { display: flex; gap: 9px; align-items: flex-start; }
-    .feat-list .bullet {
-      width: 6px; height: 6px; border-radius: 999px; margin-top: 6px; flex-shrink: 0;
-    }
-
-    .tbl { width: 100%; border-collapse: collapse; font-size: 11.5px; }
-    .tbl th {
+    table.t { width: 100%; border-collapse: collapse; font-size: 12px; }
+    table.t th {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 9.5px;
+      font-size: 10px;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
       color: var(--muted);
-      padding: 7px 8px;
+      padding: 7px 7px;
       border-bottom: 1px solid var(--line-strong);
       text-align: left;
     }
-    .tbl td {
-      padding: 7.5px 8px;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.1);
-      color: var(--slate);
+    table.t td {
+      padding: 7px 7px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      color: var(--body);
     }
-    .tbl tr:last-child td { border-bottom: none; }
-    .tbl .num { font-family: 'JetBrains Mono', monospace; text-align: right; font-weight: 600; }
+    table.t tr:last-child td { border-bottom: none; }
+    table.t .r { font-family: 'JetBrains Mono', monospace; text-align: right; font-weight: 600; }
 
     .ftr {
-      position: relative;
-      z-index: 2;
       display: flex;
       justify-content: space-between;
       align-items: center;
       border-top: 1px solid var(--line);
-      padding-top: 10px;
+      padding-top: 9px;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 9.5px;
-      color: var(--dim);
-      gap: 12px;
+      font-size: 10px;
+      color: var(--muted);
+      gap: 14px;
     }
     .ftr strong { color: var(--sky); }
 
@@ -253,12 +217,12 @@
         height: 720px;
         margin: 0 !important;
         padding: 0 !important;
-        background: #050a14 !important;
+        background: #070d19 !important;
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
       }
       .hud { display: none !important; }
-      .deck { width: 1280px; gap: 0; }
+      .deck { width: 1280px; }
       .slide {
         display: flex !important;
         width: 1280px !important;
@@ -266,7 +230,6 @@
         aspect-ratio: auto !important;
         border: none !important;
         border-radius: 0 !important;
-        box-shadow: none !important;
         page-break-after: always;
         break-after: page;
       }
@@ -276,7 +239,7 @@
 </head>
 <body>
   <div class="hud">
-    <div>MuleLens (FIN06) · Executive 7-Slide Deck · Real RBI / NPCI / I4C Data Verified</div>
+    <div>MuleLens (FIN06) · Audited &amp; Fact-Checked 7-Slide Deck · Arrow keys or Export PDF</div>
     <div class="hud-btns">
       <button class="btn" onclick="go(-1)">← Prev</button>
       <span id="pg">1 / 7</span>
@@ -287,578 +250,535 @@
 
   <main class="deck">
 
-    <!-- =================================================================== -->
-    <!-- SLIDE 1 — PROBLEM STATEMENT (WITH VERIFIED I4C & RBI DATA!)         -->
-    <!-- =================================================================== -->
-    <section class="slide active" id="slide-1">
-      <div class="slide-top-accent" style="background:linear-gradient(90deg,#f43f5e,#f59e0b,#38bdf8)"></div>
-      <div class="hdr">
+    <!-- SLIDE 1: PROBLEM STATEMENT -->
+    <section class="slide active">
+      <div class="top-bar" style="background:linear-gradient(90deg,#fb7185,#fbbf24,#38bdf8)"></div>
+      <div>
         <div class="hdr-meta">
-          <span class="kicker" style="color:#fb7185"><span class="dot"></span>01 · Problem Statement</span>
-          <span class="page-badge">DECODEP HACKDAY 2.0 · FIN06 · 01 / 07</span>
+          <span class="kicker" style="color:#fda4af"><span class="dot"></span>01 · Problem Statement</span>
+          <span class="pg-tag">DECODEP HACKDAY 2.0 · FIN06 · 01 / 07</span>
         </div>
-        <h1>India Loses ₹22,495 Cr/Yr to Cyber Fraud —<br/>Because Banks Fight Mule Rings Blindfolded</h1>
-        <p class="subtitle">Organised rings bounce stolen money across 4–5 banks in under 15 minutes. Individual banks see dead ends — while static rules freeze honest merchants.</p>
+        <h1>₹22,495 Cr Lost to Cyber Fraud — While Silos Blind Banks</h1>
+        <p class="sub">Organised mule rings bounce stolen money across 4–5 banks in minutes. Isolated banks miss the trail, while naive rules freeze honest shops.</p>
       </div>
 
       <div class="body">
-        <div class="row-4" style="margin-bottom:14px;">
-          <div class="panel" style="border-color:rgba(244,63,94,0.4); padding:14px 16px;">
-            <div class="panel-title"><span>2024 Fraud Loss</span><span class="chip chip-real">I4C</span></div>
-            <div class="big-num" style="font-size:28px; color:#fb7185;">₹22,845 Cr</div>
-            <div style="font-size:11px; color:var(--muted); margin-top:6px;">36.37 lakh complaints logged on NCRP / CFCFRMS</div>
+        <div class="g4">
+          <div class="panel" style="border-color:rgba(251,113,133,0.45); padding:14px 16px;">
+            <div class="p-hdr"><span>2024 Loss</span><span class="chip chip-real">I4C / MHA</span></div>
+            <div class="kpi-v" style="color:var(--red);">₹22,845 Cr</div>
+            <div class="kpi-d">36.37L complaints on NCRP / CFCFRMS</div>
           </div>
-          <div class="panel" style="border-color:rgba(245,158,11,0.4); padding:14px 16px;">
-            <div class="panel-title"><span>2025 Fraud Loss</span><span class="chip chip-real">I4C</span></div>
-            <div class="big-num" style="font-size:28px; color:#fbbf24;">₹22,495 Cr</div>
-            <div style="font-size:11px; color:var(--muted); margin-top:6px;">28.15 lakh+ registered financial cyber fraud cases</div>
+          <div class="panel" style="border-color:rgba(251,191,36,0.45); padding:14px 16px;">
+            <div class="p-hdr"><span>2025 Loss</span><span class="chip chip-real">I4C / MHA</span></div>
+            <div class="kpi-v" style="color:var(--amber);">₹22,495 Cr</div>
+            <div class="kpi-d">28.15L+ registered financial fraud cases</div>
           </div>
-          <div class="panel" style="border-color:rgba(16,185,129,0.4); padding:14px 16px;">
-            <div class="panel-title"><span>Saved via Lien</span><span class="chip chip-real">MHA 1930</span></div>
-            <div class="big-num" style="font-size:28px; color:#34d399;">₹8,189+ Cr</div>
-            <div style="font-size:11px; color:var(--muted); margin-top:6px;">Intercepted when banks coordinate fast</div>
+          <div class="panel" style="border-color:rgba(52,211,153,0.45); padding:14px 16px;">
+            <div class="p-hdr"><span>Lien Saved</span><span class="chip chip-real">1930 / MHA</span></div>
+            <div class="kpi-v" style="color:var(--emerald-l);">₹8,189+ Cr</div>
+            <div class="kpi-d">Intercepted via rapid bank coordination</div>
           </div>
-          <div class="panel" style="border-color:rgba(56,189,248,0.4); padding:14px 16px;">
-            <div class="panel-title"><span>Mule Root Cause</span><span class="chip chip-real">I4C</span></div>
-            <div class="big-num" style="font-size:28px; color:#38bdf8;">~99%</div>
-            <div style="font-size:11px; color:var(--muted); margin-top:6px;">Cyber frauds depend on layered mule accounts</div>
+          <div class="panel" style="border-color:rgba(56,189,248,0.45); padding:14px 16px;">
+            <div class="p-hdr"><span>Target Banks</span><span class="chip chip-real">RBI / PIB</span></div>
+            <div class="kpi-v" style="color:var(--sky);">1,497</div>
+            <div class="kpi-d">1,457 UCBs · 28 RRBs · 12 Small Finance Banks</div>
           </div>
         </div>
 
-        <div class="row-12-8">
-          <!-- Real RBI Annual Report Digital Fraud Chart -->
+        <div class="g-13-9">
           <div class="panel">
-            <div class="panel-title"><span>RBI Annual Report · Card / Internet Fraud (Layered Controls Work!)</span><span class="chip chip-real">RBI REAL DATA</span></div>
-            <svg viewBox="0 0 600 180" style="width:100%; height:172px;">
-              <!-- Grid -->
-              <line x1="56" y1="20" x2="580" y2="20" stroke="rgba(148,163,184,0.12)" stroke-dasharray="3 3"/>
-              <line x1="56" y1="68" x2="580" y2="68" stroke="rgba(148,163,184,0.12)" stroke-dasharray="3 3"/>
-              <line x1="56" y1="116" x2="580" y2="116" stroke="rgba(148,163,184,0.12)" stroke-dasharray="3 3"/>
-              <line x1="56" y1="150" x2="580" y2="150" stroke="rgba(148,163,184,0.35)"/>
-              <!-- Left group: Cases -->
-              <rect x="108" y="28" width="68" height="122" rx="6" fill="url(#rGrad1)"/>
-              <text x="142" y="21" fill="#fb7185" font-size="12" font-weight="700" font-family="JetBrains Mono" text-anchor="middle">29,082</text>
-              <rect x="192" y="93" width="68" height="57" rx="6" fill="url(#eGrad1)"/>
-              <text x="226" y="86" fill="#34d399" font-size="12" font-weight="700" font-family="JetBrains Mono" text-anchor="middle">13,516</text>
-              <text x="184" y="170" fill="#cbd5e1" font-size="11" font-family="DM Sans" text-anchor="middle" font-weight="600">Fraud Cases (-53.5% YoY)</text>
-              <!-- Right group: Amount -->
-              <rect x="358" y="34" width="68" height="116" rx="6" fill="url(#rGrad1)"/>
-              <text x="392" y="27" fill="#fb7185" font-size="12" font-weight="700" font-family="JetBrains Mono" text-anchor="middle">₹1,457 Cr</text>
-              <rect x="442" y="109" width="68" height="41" rx="6" fill="url(#eGrad1)"/>
-              <text x="476" y="102" fill="#34d399" font-size="12" font-weight="700" font-family="JetBrains Mono" text-anchor="middle">₹520 Cr</text>
-              <text x="434" y="170" fill="#cbd5e1" font-size="11" font-family="DM Sans" text-anchor="middle" font-weight="600">Amount Involved (-64.3% YoY)</text>
-              <!-- Legend -->
-              <rect x="438" y="2" width="10" height="10" rx="2" fill="#f43f5e"/><text x="453" y="11" fill="#94a3b8" font-size="10" font-family="JetBrains Mono">FY24</text>
-              <rect x="500" y="2" width="10" height="10" rx="2" fill="#10b981"/><text x="515" y="11" fill="#94a3b8" font-size="10" font-family="JetBrains Mono">FY25</text>
-              <defs>
-                <linearGradient id="rGrad1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fb7185"/><stop offset="100%" stop-color="#9f1239"/></linearGradient>
-                <linearGradient id="eGrad1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#34d399"/><stop offset="100%" stop-color="#065f46"/></linearGradient>
-              </defs>
+            <div class="p-hdr"><span>RBI Card / Internet Fraud Category (FY24 vs FY25)*</span><span class="chip chip-real">RBI ANNUAL REPORT</span></div>
+            <svg viewBox="0 0 600 176" style="width:100%; height:164px;">
+              <line x1="50" y1="24" x2="574" y2="24" stroke="rgba(148,163,184,0.18)" stroke-dasharray="3 3"/>
+              <line x1="50" y1="84" x2="574" y2="84" stroke="rgba(148,163,184,0.18)" stroke-dasharray="3 3"/>
+              <line x1="50" y1="142" x2="574" y2="142" stroke="rgba(148,163,184,0.4)"/>
+
+              <rect x="108" y="30" width="70" height="112" rx="6" fill="#f43f5e"/>
+              <text x="143" y="22" fill="#fda4af" font-size="13" font-weight="700" font-family="JetBrains Mono" text-anchor="middle">29,082</text>
+              <rect x="196" y="90" width="70" height="52" rx="6" fill="#10b981"/>
+              <text x="231" y="82" fill="#6ee7b7" font-size="13" font-weight="700" font-family="JetBrains Mono" text-anchor="middle">13,516</text>
+              <text x="187" y="164" fill="#e2e8f0" font-size="12" font-weight="600" text-anchor="middle">Reported Cases (−53.5%)</text>
+
+              <rect x="358" y="36" width="70" height="106" rx="6" fill="#f43f5e"/>
+              <text x="393" y="28" fill="#fda4af" font-size="13" font-weight="700" font-family="JetBrains Mono" text-anchor="middle">₹1,457 Cr</text>
+              <rect x="446" y="104" width="70" height="38" rx="6" fill="#10b981"/>
+              <text x="481" y="96" fill="#6ee7b7" font-size="13" font-weight="700" font-family="JetBrains Mono" text-anchor="middle">₹520 Cr</text>
+              <text x="437" y="164" fill="#e2e8f0" font-size="12" font-weight="600" text-anchor="middle">Amount Involved (−64.3%)</text>
+
+              <rect x="432" y="2" width="11" height="11" rx="2" fill="#f43f5e"/><text x="448" y="12" fill="#e2e8f0" font-size="11" font-family="JetBrains Mono">FY24</text>
+              <rect x="502" y="2" width="11" height="11" rx="2" fill="#10b981"/><text x="518" y="12" fill="#e2e8f0" font-size="11" font-family="JetBrains Mono">FY25</text>
             </svg>
-            <div style="font-size:10.5px; color:var(--muted); margin-top:4px;">Digital payment fraud fell sharply once banks added layered detection — <strong style="color:var(--white)">next frontier is cross-bank mule networks.</strong></div>
+            <div style="font-size:11.5px; color:var(--muted); margin-top:4px;">FY25 drop occurred alongside tightened controls &amp; reporting shifts — not proof of one cause alone.</div>
           </div>
 
-          <!-- Two Core Gaps FIN06 Solves -->
-          <div class="panel" style="display:flex; flex-direction:column; justify-content:space-between;">
-            <div>
-              <div class="panel-title"><span>Two Unsolved Gaps Today</span><span class="chip chip-sim">FIN06 CORE</span></div>
-              <div style="background:rgba(244,63,94,0.09); border:1px solid rgba(244,63,94,0.3); border-radius:10px; padding:12px 14px; margin-bottom:10px;">
-                <div style="font-weight:700; font-size:13px; color:#fda4af;">1. Cross-Bank Blindspot</div>
-                <div style="font-size:11.5px; color:var(--slate); margin-top:3px;">Bank A cannot read Bank B's ledger due to privacy & silos — multi-bank mule hops look like harmless single withdrawals.</div>
-              </div>
-              <div style="background:rgba(245,158,11,0.09); border:1px solid rgba(245,158,11,0.3); border-radius:10px; padding:12px 14px;">
-                <div style="font-weight:700; font-size:13px; color:#fcd34d;">2. Innocent Merchant Collateral</div>
-                <div style="font-size:11.5px; color:var(--slate); margin-top:3px;">Busy kirana shops, payroll hubs & marketplaces resemble mules under naive volume rules — triggering costly false freezes.</div>
-              </div>
+          <div class="panel" style="display:flex; flex-direction:column; gap:10px;">
+            <div class="p-hdr" style="margin-bottom:2px;"><span>Two Gaps FIN06 Solves</span><span class="chip chip-sim">CORE THESIS</span></div>
+            <div style="background:rgba(244,63,94,0.12); border:1px solid rgba(251,113,133,0.45); border-radius:10px; padding:12px 14px;">
+              <div style="font-size:14px; font-weight:700; color:#fecdd3;">1. Cross-Bank Blindspot</div>
+              <div style="font-size:12.5px; color:var(--body); margin-top:3px;">Bank A cannot inspect Bank B's ledger, so rapid multi-bank hops fracture into normal-looking single withdrawals.</div>
             </div>
-            <div style="font-size:10px; color:var(--dim); border-top:1px solid var(--line); padding-top:8px;">
-              Challenge: Separate mule rings from honest high-volume hubs — with zero PII exposed.
+            <div style="background:rgba(245,158,11,0.12); border:1px solid rgba(251,191,36,0.45); border-radius:10px; padding:12px 14px;">
+              <div style="font-size:14px; font-weight:700; color:#fde68a;">2. Merchant Collateral Freezes</div>
+              <div style="font-size:12.5px; color:var(--body); margin-top:3px;">High-volume shops, payroll &amp; escrow accounts trigger static volume alerts, risking costly wrongful freezes.</div>
             </div>
           </div>
         </div>
       </div>
 
       <div class="ftr">
-        <span>Sources: RBI Annual Report FY24 & FY25 (Card/Internet Fraud) · MHA / I4C Cyber Crime Reports 2024–2025 · 1930 CFCFRMS Data</span>
+        <span>*Scope note: RBI tracks bank-reported Card/Internet frauds (₹520 Cr FY25). I4C/NCRP logs all citizen cyber-fraud complaints incl. investment &amp; digital-arrest scams (₹22,495 Cr).</span>
         <strong>MuleLens · FIN06</strong>
       </div>
     </section>
 
-    <!-- =================================================================== -->
-    <!-- SLIDE 2 — PROPOSED SOLUTION (VISUAL ARCHITECTURE + KPIs)            -->
-    <!-- =================================================================== -->
-    <section class="slide" id="slide-2">
-      <div class="slide-top-accent" style="background:linear-gradient(90deg,#10b981,#38bdf8,#a78bfa)"></div>
-      <div class="hdr">
+    <!-- SLIDE 2: PROPOSED SOLUTION + LIVE SCREENSHOT + PRIVACY & LEGAL -->
+    <section class="slide">
+      <div class="top-bar" style="background:linear-gradient(90deg,#10b981,#38bdf8,#a78bfa)"></div>
+      <div>
         <div class="hdr-meta">
-          <span class="kicker" style="color:#34d399"><span class="dot"></span>02 · Proposed Solution</span>
-          <span class="page-badge">DECODEP HACKDAY 2.0 · FIN06 · 02 / 07</span>
+          <span class="kicker" style="color:#6ee7b7"><span class="dot"></span>02 · Proposed Solution</span>
+          <span class="pg-tag">DECODEP HACKDAY 2.0 · FIN06 · 02 / 07</span>
         </div>
-        <h1>MuleLens: Catch the Ring. Protect the Shop. Expose Zero Names.</h1>
-        <p class="subtitle">A privacy-preserving, explainable cross-bank graph intelligence console — with real-time animated tracing, optimal freeze cuts, and live proof.</p>
+        <h1>MuleLens: Advisory Mule Detection + Merchant Shield</h1>
+        <p class="sub">Pseudonymised cross-bank graph intelligence that flags rings, protects honest hubs, and requires human dual-approval before any freeze.</p>
       </div>
 
       <div class="body">
-        <!-- Hero visual flow strip -->
-        <div class="panel" style="margin-bottom:14px; padding:16px 22px;">
-          <div class="panel-title"><span>How MuleLens Turns Fragmented Silos Into Instant Interdiction</span><span class="chip chip-sim">ZERO-PII FLOW</span></div>
-          <svg viewBox="0 0 1120 112" style="width:100%; height:104px;">
-            <defs>
-              <marker id="flowArr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 L10 5 L0 9z" fill="#38bdf8"/></marker>
-            </defs>
-            <!-- Connector arrows -->
-            <line x1="205" y1="56" x2="238" y2="56" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#flowArr)"/>
-            <line x1="432" y1="56" x2="465" y2="56" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#flowArr)"/>
-            <line x1="660" y1="56" x2="693" y2="56" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#flowArr)"/>
-            <line x1="888" y1="56" x2="921" y2="56" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#flowArr)"/>
-            <!-- 5 Sleek Nodes -->
+        <!-- 5-Step Flow Strip -->
+        <div class="panel" style="padding:12px 16px;">
+          <svg viewBox="0 0 1140 76" style="width:100%; height:68px;">
+            <defs><marker id="fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9z" fill="#38bdf8"/></marker></defs>
+            <line x1="208" y1="38" x2="234" y2="38" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#fa)"/>
+            <line x1="436" y1="38" x2="462" y2="38" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#fa)"/>
+            <line x1="664" y1="38" x2="690" y2="38" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#fa)"/>
+            <line x1="892" y1="38" x2="918" y2="38" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#fa)"/>
             <g font-family="DM Sans, sans-serif">
-              <rect x="6" y="14" width="196" height="84" rx="12" fill="#0f172a" stroke="#f59e0b" stroke-width="1.4"/>
-              <text x="22" y="38" fill="#fbbf24" font-family="JetBrains Mono" font-size="9.5" font-weight="700">STEP 1 · SILOED BANKS</text>
-              <text x="22" y="60" fill="#f8fafc" font-size="13.5" font-weight="700">5 Independent Ledgers</text>
-              <text x="22" y="80" fill="#94a3b8" font-size="10.5">Apex · Sahyadri · Deccan · +2</text>
+              <rect x="6" y="8" width="200" height="60" rx="10" fill="#0f1b30" stroke="#fbbf24" stroke-width="1.4"/>
+              <text x="20" y="30" fill="#fde68a" font-family="JetBrains Mono" font-size="10" font-weight="700">1 · SILOED BANKS</text>
+              <text x="20" y="52" fill="#f8fafc" font-size="13" font-weight="700">5 Bank Ledgers</text>
 
-              <rect x="240" y="14" width="190" height="84" rx="12" fill="#0f172a" stroke="#10b981" stroke-width="1.4"/>
-              <text x="256" y="38" fill="#34d399" font-family="JetBrains Mono" font-size="9.5" font-weight="700">STEP 2 · DPIP-LITE</text>
-              <text x="256" y="60" fill="#f8fafc" font-size="13.5" font-weight="700">SHA-256 Token Alias</text>
-              <text x="256" y="80" fill="#94a3b8" font-size="10.5">Zero names, PAN or balances</text>
+              <rect x="236" y="8" width="198" height="60" rx="10" fill="#0f1b30" stroke="#34d399" stroke-width="1.4"/>
+              <text x="250" y="30" fill="#6ee7b7" font-family="JetBrains Mono" font-size="10" font-weight="700">2 · PSEUDONYMISED</text>
+              <text x="250" y="52" fill="#f8fafc" font-size="13" font-weight="700">Minimal-Data Tokens</text>
 
-              <rect x="467" y="14" width="190" height="84" rx="12" fill="#0f172a" stroke="#a78bfa" stroke-width="1.4"/>
-              <text x="483" y="38" fill="#c4b5fd" font-family="JetBrains Mono" font-size="9.5" font-weight="700">STEP 3 · GRAPH + ML</text>
-              <text x="483" y="60" fill="#f8fafc" font-size="13.5" font-weight="700">Ring & Velocity Score</text>
-              <text x="483" y="80" fill="#94a3b8" font-size="10.5">Dwell · Cycles · ₹1L splits</text>
+              <rect x="464" y="8" width="198" height="60" rx="10" fill="#0f1b30" stroke="#c4b5fd" stroke-width="1.4"/>
+              <text x="478" y="30" fill="#ddd6fe" font-family="JetBrains Mono" font-size="10" font-weight="700">3 · GRAPH + ML</text>
+              <text x="478" y="52" fill="#f8fafc" font-size="13" font-weight="700">Dwell · Cycles · Splits</text>
 
-              <rect x="695" y="14" width="190" height="84" rx="12" fill="#0f172a" stroke="#34d399" stroke-width="1.4"/>
-              <text x="711" y="38" fill="#34d399" font-family="JetBrains Mono" font-size="9.5" font-weight="700">STEP 4 · SHIELD</text>
-              <text x="711" y="60" fill="#f8fafc" font-size="13.5" font-weight="700">Merchant Protection</text>
-              <text x="711" y="80" fill="#94a3b8" font-size="10.5">Repeat loyalty clears shops</text>
+              <rect x="692" y="8" width="198" height="60" rx="10" fill="#0f1b30" stroke="#34d399" stroke-width="1.4"/>
+              <text x="706" y="30" fill="#6ee7b7" font-family="JetBrains Mono" font-size="10" font-weight="700">4 · MERCHANT SHIELD</text>
+              <text x="706" y="52" fill="#f8fafc" font-size="13" font-weight="700">Clear Honest Shops</text>
 
-              <rect x="923" y="14" width="190" height="84" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="1.4"/>
-              <text x="939" y="38" fill="#38bdf8" font-family="JetBrains Mono" font-size="9.5" font-weight="700">STEP 5 · ACTION</text>
-              <text x="939" y="60" fill="#f8fafc" font-size="13.5" font-weight="700">Min-Cut Freeze + SAR</text>
-              <text x="939" y="80" fill="#94a3b8" font-size="10.5">Stop max ₹, ₹0 collateral</text>
+              <rect x="920" y="8" width="212" height="60" rx="10" fill="#0f1b30" stroke="#38bdf8" stroke-width="1.4"/>
+              <text x="934" y="30" fill="#7dd3fc" font-family="JetBrains Mono" font-size="10" font-weight="700">5 · HUMAN ACTION</text>
+              <text x="934" y="52" fill="#f8fafc" font-size="13" font-weight="700">Dual-Approval + SAR</text>
             </g>
           </svg>
         </div>
 
-        <div class="row-12-8" style="margin-bottom:12px;">
-          <!-- REAL LIVE SCREENSHOT OF MULELENS RUNNING ON VERCEL -->
+        <div class="g-13-9">
           <div class="panel" style="padding:10px; display:flex; flex-direction:column; gap:6px;">
-            <div class="panel-title" style="margin-bottom:2px; padding:0 4px;"><span>Live Product Screenshot — mulelens.vercel.app</span><span class="chip chip-real">LIVE APP</span></div>
-            <img src="/assets/live-app.png" alt="MuleLens live cross-bank graph interface" style="width:100%; height:268px; object-fit:cover; object-position:center top; border-radius:9px; border:1px solid rgba(56,189,248,0.32);" />
+            <div class="p-hdr" style="margin:0; padding:0 4px;"><span>Live Console Screenshot — mulelens.vercel.app</span><span class="chip chip-real">LIVE APP</span></div>
+            <img src="/assets/live-app.png" alt="MuleLens live 5-bank animated graph console" style="width:100%; height:292px; object-fit:cover; object-position:center top; border-radius:9px; border:1px solid rgba(56,189,248,0.4);" />
           </div>
 
           <div class="panel" style="display:flex; flex-direction:column; justify-content:space-between;">
-            <div>
-              <div class="panel-title"><span>4 Standout Innovations</span><span class="chip chip-sim">WORKING LIVE</span></div>
-              <ul class="feat-list" style="gap:10px; font-size:12px;">
-                <li><span class="bullet" style="background:var(--sky)"></span><div><strong style="color:var(--white)">1-Bank Blindspot vs 5-Bank Toggle:</strong> Proves silos collapse recall from 94.1% down to 17.6%.</div></li>
-                <li><span class="bullet" style="background:var(--emerald-l)"></span><div><strong style="color:var(--white)">Merchant Shield:</strong> Protective credits keep busy shops, payroll &amp; escrow green (0/6 frozen).</div></li>
-                <li><span class="bullet" style="background:var(--amber)"></span><div><strong style="color:var(--white)">Min-Cut Freeze Cut:</strong> Freezing <code>ML-A1</code> stops ₹18.0L of downstream flow with ₹0 collateral.</div></li>
-                <li><span class="bullet" style="background:var(--violet)"></span><div><strong style="color:var(--white)">Red-Team + Appeals:</strong> Live stealth evader injector, SHA-256 API &amp; dispute audit log.</div></li>
-              </ul>
-            </div>
-            <div style="font-family:'JetBrains Mono',monospace; font-size:10px; color:#7dd3fc; border-top:1px solid var(--line); padding-top:8px;">
-              Live Demo: https://mulelens.vercel.app/
+            <div class="p-hdr" style="margin-bottom:6px;"><span>Privacy, Governance &amp; Legal Guardrails</span><span class="chip chip-sim">DPDP-AWARE</span></div>
+            <ul class="clean" style="gap:11px; font-size:12.5px;">
+              <li><span class="b" style="background:var(--emerald-l)"></span><div><strong style="color:var(--white)">Pseudonymised, Not "Zero-PII":</strong> Under DPDP, hashed phone/account IDs remain personal data. Prototype uses local SHA-256; prod uses <strong>HSM-held epoch HMAC keys</strong> (prevents cross-day linking beyond epoch) → <strong>PSI</strong> in Phase 3.</div></li>
+              <li><span class="b" style="background:var(--sky)"></span><div><strong style="color:var(--white)">Advisory Only (Human Dual-Approval):</strong> Never auto-freezes funds. Recommends optimal cut node (e.g. <code>ML-A1</code>) for Nodal Officer + Compliance sign-off alongside <strong>1930/CFCFRMS</strong> lien requests.</div></li>
+              <li><span class="b" style="background:var(--amber)"></span><div><strong style="color:var(--white)">Built-In Merchant Dispute Queue:</strong> Logs auditable safe-list appeals and reason codes to reverse erroneous flags promptly.</div></li>
+            </ul>
+            <div class="mono" style="font-size:10.5px; color:#7dd3fc; border-top:1px solid var(--line); padding-top:8px;">
+              Note: 48h demo graph runs 1 epoch; prod rotates keys per policy window.
             </div>
           </div>
         </div>
       </div>
 
       <div class="ftr">
-        <span>All MuleLens KPIs above are live-computed prototype benchmarks on 100% synthetic data (Seed #42, threshold 52) · Zero real PII</span>
+        <span>Legal principle: Bank/LEAs hold freeze authority; MuleLens provides explainable decision support + audit trail</span>
         <strong>MuleLens · FIN06</strong>
       </div>
     </section>
 
-    <!-- =================================================================== -->
-    <!-- SLIDE 3 — TARGET USERS                                              -->
-    <!-- =================================================================== -->
-    <section class="slide" id="slide-3">
-      <div class="slide-top-accent" style="background:linear-gradient(90deg,#38bdf8,#10b981)"></div>
-      <div class="hdr">
+    <!-- SLIDE 3: TARGET USERS & REAL-WORLD WORKFLOW -->
+    <section class="slide">
+      <div class="top-bar" style="background:linear-gradient(90deg,#38bdf8,#10b981)"></div>
+      <div>
         <div class="hdr-meta">
-          <span class="kicker" style="color:#38bdf8"><span class="dot"></span>03 · Target Users</span>
-          <span class="page-badge">DECODEP HACKDAY 2.0 · FIN06 · 03 / 07</span>
+          <span class="kicker" style="color:#7dd3fc"><span class="dot"></span>03 · Target Users</span>
+          <span class="pg-tag">DECODEP HACKDAY 2.0 · FIN06 · 03 / 07</span>
         </div>
-        <h1>Serving Four Critical Layers of the Payment Ecosystem</h1>
-        <p class="subtitle">Designed directly for institutions that need faster mule interdiction, fewer merchant disputes, and strict privacy compliance.</p>
+        <h1>Serving Four Stakeholder Groups With Distinct Workflows</h1>
+        <p class="sub">Focused first on mid-tier Indian banks that lack large internal graph teams, plus analysts handling 1930/CFCFRMS golden-hour alerts.</p>
       </div>
 
       <div class="body">
-        <div class="row-2" style="gap:16px;">
-          <div class="panel" style="border-left:4px solid var(--sky); padding:20px 22px;">
-            <div class="panel-title"><span style="color:var(--sky)">PRIMARY BUYER</span><span class="mono" style="font-size:9.5px; color:var(--dim)">FASTEST ADOPTION</span></div>
-            <div style="font-family:'Space Grotesk'; font-size:20px; font-weight:700; margin-bottom:10px;">Tier-2/3, Regional & Co-op Banks</div>
-            <ul class="feat-list">
-              <li><span class="bullet" style="background:var(--sky)"></span><div><strong>Problem:</strong> Smaller fraud teams lack cross-bank visibility and graph ML infrastructure.</div></li>
-              <li><span class="bullet" style="background:var(--sky)"></span><div><strong>MuleLens Fit:</strong> Drop-in DPIP-Lite risk-check API plugs into shared consortium alerts in days.</div></li>
-              <li><span class="bullet" style="background:var(--sky)"></span><div><strong>Outcome:</strong> Catch layer-1 & layer-2 mules before funds exit via ATM or crypto.</div></li>
+        <div class="g2" style="gap:16px;">
+          <div class="panel" style="border-left:4px solid var(--sky); padding:19px 22px;">
+            <div class="p-hdr" style="margin-bottom:4px;"><span style="color:var(--sky)">WEDGE SEGMENT · 1,497 BANKS</span><span class="chip chip-real">RBI / PIB</span></div>
+            <div style="font-family:'Space Grotesk'; font-size:20px; font-weight:700; margin-bottom:10px;">UCBs, RRBs &amp; Small Finance Banks</div>
+            <ul class="clean">
+              <li><span class="b" style="background:var(--sky)"></span><div><strong>1,457 UCBs · 28 RRBs · 12 SFBs</strong> often rely on static rule thresholds with small fraud teams.</div></li>
+              <li><span class="b" style="background:var(--sky)"></span><div><strong>Day-1 Standalone Value:</strong> Merchant Shield + internal cycle detection work before consortium launch.</div></li>
             </ul>
           </div>
 
-          <div class="panel" style="border-left:4px solid var(--emerald-l); padding:20px 22px;">
-            <div class="panel-title"><span style="color:var(--emerald-l)">HIGH-GROWTH SEGMENT</span><span class="mono" style="font-size:9.5px; color:var(--dim)">IMMEDIATE ROI</span></div>
-            <div style="font-family:'Space Grotesk'; font-size:20px; font-weight:700; margin-bottom:10px;">Fintechs, PSPs & UPI Aggregators</div>
-            <ul class="feat-list">
-              <li><span class="bullet" style="background:var(--emerald-l)"></span><div><strong>Problem:</strong> Freezing honest high-volume stores causes merchant churn, disputes & bad press.</div></li>
-              <li><span class="bullet" style="background:var(--emerald-l)"></span><div><strong>MuleLens Fit:</strong> Merchant Shield separates genuine seasonal spikes from laundering funnels.</div></li>
-              <li><span class="bullet" style="background:var(--emerald-l)"></span><div><strong>Outcome:</strong> Protect legitimate GMV while staying compliant on high-risk payouts.</div></li>
+          <div class="panel" style="border-left:4px solid var(--emerald-l); padding:19px 22px;">
+            <div class="p-hdr" style="margin-bottom:4px;"><span style="color:var(--emerald-l)">HIGH-VOLUME MERCHANTS</span><span class="mono" style="color:var(--muted)">PAIN: DISPUTES</span></div>
+            <div style="font-family:'Space Grotesk'; font-size:20px; font-weight:700; margin-bottom:10px;">Fintechs, PSPs &amp; Payment Aggregators</div>
+            <ul class="clean">
+              <li><span class="b" style="background:var(--emerald-l)"></span><div>Legitimate festival spikes trigger costly settlement holds and merchant churn.</div></li>
+              <li><span class="b" style="background:var(--emerald-l)"></span><div>Explainable repeat-customer &amp; dwell credits reduce unnecessary payout reviews.</div></li>
             </ul>
           </div>
 
-          <div class="panel" style="border-left:4px solid var(--amber); padding:20px 22px;">
-            <div class="panel-title"><span style="color:var(--amber)">DAILY OPERATORS</span><span class="mono" style="font-size:9.5px; color:var(--dim)">GOLDEN HOUR</span></div>
-            <div style="font-family:'Space Grotesk'; font-size:20px; font-weight:700; margin-bottom:10px;">Fraud, Risk & AML Analysts</div>
-            <ul class="feat-list">
-              <li><span class="bullet" style="background:var(--amber)"></span><div><strong>Problem:</strong> Black-box ML scores slow legal freezes and generate thousands of noisy tickets.</div></li>
-              <li><span class="bullet" style="background:var(--amber)"></span><div><strong>MuleLens Fit:</strong> Animated 48h replay, reason codes, optimal freeze cut & 1-click SAR brief.</div></li>
-              <li><span class="bullet" style="background:var(--amber)"></span><div><strong>Outcome:</strong> Cut triage time from hours to minutes with defensible evidence trails.</div></li>
+          <div class="panel" style="border-left:4px solid var(--amber); padding:19px 22px;">
+            <div class="p-hdr" style="margin-bottom:4px;"><span style="color:var(--amber)">DAILY OPERATORS</span><span class="mono" style="color:var(--muted)">1930 / CFCFRMS</span></div>
+            <div style="font-family:'Space Grotesk'; font-size:20px; font-weight:700; margin-bottom:10px;">Fraud Analysts &amp; Nodal Officers</div>
+            <ul class="clean">
+              <li><span class="b" style="background:var(--amber)"></span><div>Triage active 1930/CFCFRMS lien requests faster with animated 48h hop replay and reason codes.</div></li>
+              <li><span class="b" style="background:var(--amber)"></span><div>Dual-approval workflow + 1-click SAR Markdown/JSON export keeps every freeze auditable.</div></li>
             </ul>
           </div>
 
-          <div class="panel" style="border-left:4px solid var(--violet); padding:20px 22px;">
-            <div class="panel-title"><span style="color:var(--violet)">ECOSYSTEM ENABLER</span><span class="mono" style="font-size:9.5px; color:var(--dim)">POLICY ALIGNED</span></div>
-            <div style="font-family:'Space Grotesk'; font-size:20px; font-weight:700; margin-bottom:10px;">Regulators & Fraud Consortiums</div>
-            <ul class="feat-list">
-              <li><span class="bullet" style="background:var(--violet)"></span><div><strong>Problem:</strong> Balancing cross-institution fraud defense with DPDP privacy & citizen fairness.</div></li>
-              <li><span class="bullet" style="background:var(--violet)"></span><div><strong>MuleLens Fit:</strong> Salted SHA-256 tokens + built-in dispute & safe-list override audit queue.</div></li>
-              <li><span class="bullet" style="background:var(--violet)"></span><div><strong>Outcome:</strong> Complements initiatives like RBIH MuleHunter.AI & I4C Suspect Registry.</div></li>
+          <div class="panel" style="border-left:4px solid var(--violet); padding:19px 22px;">
+            <div class="p-hdr" style="margin-bottom:4px;"><span style="color:var(--violet)">POLICY &amp; VALIDATION</span><span class="chip chip-est">NEXT STEP</span></div>
+            <div style="font-family:'Space Grotesk'; font-size:20px; font-weight:700; margin-bottom:10px;">Regulators &amp; Honest Validation Status</div>
+            <ul class="clean">
+              <li><span class="b" style="background:var(--violet)"></span><div>Complements <strong>RBIH MuleHunter.AI</strong> &amp; <strong>I4C Suspect Registry</strong> with explainability &amp; appeal logs.</div></li>
+              <li><span class="b" style="background:var(--violet)"></span><div><strong>Honest status:</strong> No live bank pilot or analyst interviews yet — first post-hackathon step is 5 fraud-analyst reviews.</div></li>
             </ul>
           </div>
         </div>
       </div>
 
       <div class="ftr">
-        <span>Aligned with India's RBIH MuleHunter.AI + I4C Suspect Registry ecosystem · Zero PII architecture</span>
+        <span>Bank counts: RBI / PIB official figures (28 RRBs, 1,457 UCBs, 12 SFBs) · Zero fabricated user testimonials</span>
         <strong>MuleLens · FIN06</strong>
       </div>
     </section>
 
-    <!-- =================================================================== -->
-    <!-- SLIDE 4 — TECHNICAL APPROACH (3-ENGINE REAL BENCHMARK + ML)         -->
-    <!-- =================================================================== -->
-    <section class="slide" id="slide-4">
-      <div class="slide-top-accent" style="background:linear-gradient(90deg,#a78bfa,#38bdf8,#10b981)"></div>
-      <div class="hdr">
+    <!-- SLIDE 4: TECHNICAL APPROACH (CLEAN VS NOISY — HONEST & DE-CLUTTERED) -->
+    <section class="slide">
+      <div class="top-bar" style="background:linear-gradient(90deg,#a78bfa,#38bdf8,#10b981)"></div>
+      <div>
         <div class="hdr-meta">
-          <span class="kicker" style="color:#c4b5fd"><span class="dot"></span>04 · Technical Approach</span>
-          <span class="page-badge">DECODEP HACKDAY 2.0 · FIN06 · 04 / 07</span>
+          <span class="kicker" style="color:#ddd6fe"><span class="dot"></span>04 · Technical Approach</span>
+          <span class="pg-tag">DECODEP HACKDAY 2.0 · FIN06 · 04 / 07</span>
         </div>
-        <h1>Dual Graph + Trained ML Architecture — 100% Verified by Tests</h1>
-        <p class="subtitle">Deterministic TypeScript engine + in-browser L2 Logistic Regression trained on disjoint seeds (#1–#8), evaluated out-of-sample on #42 / #108 / #256 / #777 / #999.</p>
+        <h1>Reproducible Across 5 Seeds — Clean &amp; Noisy Benchmarks</h1>
+        <p class="sub">Deterministic graph engine (DFS cycles, dwell time, BFS cut) + in-browser L2 Logistic ML. Passing 6 unit tests verifies code correctness, not real-world accuracy.</p>
       </div>
 
       <div class="body">
-        <div class="row-8-12">
-          <!-- Left: Real 3-Engine SVG Bar Chart -->
+        <div class="g-11-12">
+          <!-- Left: Clean SVG Chart showing Clean vs Noise vs Naive vs Silo -->
           <div class="panel" style="display:flex; flex-direction:column; justify-content:space-between;">
-            <div>
-              <div class="panel-title"><span>Head-to-Head Evaluation (Seed #42, Thresh 52)</span><span class="chip chip-sim">LIVE ENGINE</span></div>
-              <svg viewBox="0 0 430 232" style="width:100%;">
-                <line x1="42" y1="26" x2="416" y2="26" stroke="rgba(148,163,184,0.12)" stroke-dasharray="3 3"/>
-                <line x1="42" y1="80" x2="416" y2="80" stroke="rgba(148,163,184,0.12)" stroke-dasharray="3 3"/>
-                <line x1="42" y1="134" x2="416" y2="134" stroke="rgba(148,163,184,0.12)" stroke-dasharray="3 3"/>
-                <line x1="42" y1="188" x2="416" y2="188" stroke="rgba(148,163,184,0.35)"/>
-                <text x="34" y="30" fill="#64748b" font-size="9" font-family="JetBrains Mono" text-anchor="end">100%</text>
-                <text x="34" y="84" fill="#64748b" font-size="9" font-family="JetBrains Mono" text-anchor="end">67%</text>
-                <text x="34" y="138" fill="#64748b" font-size="9" font-family="JetBrains Mono" text-anchor="end">33%</text>
-                <text x="34" y="192" fill="#64748b" font-size="9" font-family="JetBrains Mono" text-anchor="end">0%</text>
+            <div class="p-hdr"><span>Seed #42 Comparison (n = 49 accts · Thresh 52)</span><span class="chip chip-sim">SYNTHETIC</span></div>
+            <svg viewBox="0 0 460 226" style="width:100%;">
+              <line x1="46" y1="22" x2="444" y2="22" stroke="rgba(148,163,184,0.18)" stroke-dasharray="3 3"/>
+              <line x1="46" y1="92" x2="444" y2="92" stroke="rgba(148,163,184,0.18)" stroke-dasharray="3 3"/>
+              <line x1="46" y1="162" x2="444" y2="162" stroke="rgba(148,163,184,0.4)"/>
+              <text x="38" y="26" fill="#cbd5e1" font-size="10" font-family="JetBrains Mono" text-anchor="end">100%</text>
+              <text x="38" y="96" fill="#cbd5e1" font-size="10" font-family="JetBrains Mono" text-anchor="end">50%</text>
+              <text x="38" y="166" fill="#cbd5e1" font-size="10" font-family="JetBrains Mono" text-anchor="end">0%</text>
 
-                <!-- Recall group -->
-                <rect x="64" y="160" width="26" height="28" rx="4" fill="#f59e0b"/>
-                <text x="77" y="154" fill="#fcd34d" font-size="8.5" font-family="JetBrains Mono" text-anchor="middle">18%</text>
-                <rect x="94" y="84" width="26" height="104" rx="4" fill="#f43f5e"/>
-                <text x="107" y="78" fill="#fda4af" font-size="8.5" font-family="JetBrains Mono" text-anchor="middle">65%</text>
-                <rect x="124" y="36" width="26" height="152" rx="4" fill="#10b981"/>
-                <text x="137" y="30" fill="#6ee7b7" font-size="8.5" font-family="JetBrains Mono" text-anchor="middle">94%</text>
-                <text x="107" y="206" fill="#cbd5e1" font-size="10.5" font-weight="600" text-anchor="middle">Recall</text>
+              <!-- Recall -->
+              <rect x="64" y="137" width="24" height="25" rx="4" fill="#fbbf24"/>
+              <text x="76" y="131" fill="#fde68a" font-size="9" font-family="JetBrains Mono" text-anchor="middle">18</text>
+              <rect x="92" y="71" width="24" height="91" rx="4" fill="#f43f5e"/>
+              <text x="104" y="65" fill="#fecdd3" font-size="9" font-family="JetBrains Mono" text-anchor="middle">65</text>
+              <rect x="120" y="30" width="24" height="132" rx="4" fill="#10b981"/>
+              <text x="132" y="24" fill="#6ee7b7" font-size="9" font-family="JetBrains Mono" text-anchor="middle">94</text>
+              <text x="104" y="182" fill="#f8fafc" font-size="11.5" font-weight="600" text-anchor="middle">Recall %</text>
 
-                <!-- Precision group -->
-                <rect x="196" y="26" width="26" height="162" rx="4" fill="#f59e0b"/>
-                <text x="209" y="20" fill="#fcd34d" font-size="8.5" font-family="JetBrains Mono" text-anchor="middle">100%</text>
-                <rect x="226" y="84" width="26" height="104" rx="4" fill="#f43f5e"/>
-                <text x="239" y="78" fill="#fda4af" font-size="8.5" font-family="JetBrains Mono" text-anchor="middle">65%</text>
-                <rect x="256" y="26" width="26" height="162" rx="4" fill="#10b981"/>
-                <text x="269" y="20" fill="#6ee7b7" font-size="8.5" font-family="JetBrains Mono" text-anchor="middle">100%</text>
-                <text x="239" y="206" fill="#cbd5e1" font-size="10.5" font-weight="600" text-anchor="middle">Precision</text>
+              <!-- Precision (Noisy vs Clean!) -->
+              <rect x="200" y="71" width="24" height="91" rx="4" fill="#f43f5e"/>
+              <text x="212" y="65" fill="#fecdd3" font-size="9" font-family="JetBrains Mono" text-anchor="middle">65</text>
+              <rect x="228" y="44" width="24" height="118" rx="4" fill="#38bdf8"/>
+              <text x="240" y="38" fill="#7dd3fc" font-size="9" font-family="JetBrains Mono" text-anchor="middle">84</text>
+              <rect x="256" y="22" width="24" height="140" rx="4" fill="#10b981"/>
+              <text x="268" y="16" fill="#6ee7b7" font-size="9" font-family="JetBrains Mono" text-anchor="middle">100</text>
+              <text x="240" y="182" fill="#f8fafc" font-size="11.5" font-weight="600" text-anchor="middle">Precision %</text>
 
-                <!-- Merchant FPR group (lower better!) -->
-                <rect x="328" y="185" width="26" height="3" rx="1" fill="#f59e0b"/>
-                <text x="341" y="179" fill="#fcd34d" font-size="8.5" font-family="JetBrains Mono" text-anchor="middle">0%</text>
-                <rect x="358" y="80" width="26" height="108" rx="4" fill="#f43f5e"/>
-                <text x="371" y="74" fill="#fda4af" font-size="8.5" font-family="JetBrains Mono" text-anchor="middle">67%</text>
-                <rect x="388" y="185" width="26" height="3" rx="1" fill="#10b981"/>
-                <text x="401" y="179" fill="#6ee7b7" font-size="8.5" font-family="JetBrains Mono" text-anchor="middle">0%</text>
-                <text x="371" y="206" fill="#cbd5e1" font-size="10.5" font-weight="600" text-anchor="middle">Merch FPR ↓</text>
+              <!-- Merch FPR -->
+              <rect x="342" y="69" width="24" height="93" rx="4" fill="#f43f5e"/>
+              <text x="354" y="63" fill="#fecdd3" font-size="9" font-family="JetBrains Mono" text-anchor="middle">67</text>
+              <rect x="370" y="159" width="24" height="3" rx="1" fill="#38bdf8"/>
+              <text x="382" y="153" fill="#7dd3fc" font-size="9" font-family="JetBrains Mono" text-anchor="middle">0</text>
+              <rect x="398" y="159" width="24" height="3" rx="1" fill="#10b981"/>
+              <text x="410" y="153" fill="#6ee7b7" font-size="9" font-family="JetBrains Mono" text-anchor="middle">0</text>
+              <text x="382" y="182" fill="#f8fafc" font-size="11.5" font-weight="600" text-anchor="middle">Hub FPR ↓</text>
 
-                <!-- Legend -->
-                <rect x="64" y="218" width="9" height="9" rx="2" fill="#f59e0b"/><text x="77" y="226" fill="#94a3b8" font-size="9" font-family="JetBrains Mono">1-Bank Silo</text>
-                <rect x="172" y="218" width="9" height="9" rx="2" fill="#f43f5e"/><text x="185" y="226" fill="#94a3b8" font-size="9" font-family="JetBrains Mono">Naive Rules</text>
-                <rect x="282" y="218" width="9" height="9" rx="2" fill="#10b981"/><text x="295" y="226" fill="#94a3b8" font-size="9" font-family="JetBrains Mono">MuleLens Graph</text>
-              </svg>
-            </div>
-            <div style="background:rgba(167,139,250,0.09); border:1px solid rgba(167,139,250,0.35); border-radius:10px; padding:10px 12px; font-size:11px; color:var(--slate);">
-              <strong style="color:#c4b5fd;">Trained ML Classifier:</strong> L2 Logistic Regression trained on seeds <code>#1–#8</code> in <strong>34.1ms</strong> → <strong>100.0% ROC-AUC</strong> out-of-sample on synthetic Seed #42. <em>(Honest note: real bank logs are noisier; use our Noise toggle to test.)</em>
+              <!-- Legend -->
+              <g font-family="JetBrains Mono" font-size="9.5" fill="#e2e8f0">
+                <rect x="48" y="200" width="9" height="9" rx="2" fill="#fbbf24"/><text x="61" y="208">1-Bank Silo</text>
+                <rect x="142" y="200" width="9" height="9" rx="2" fill="#f43f5e"/><text x="155" y="208">Naive Rules</text>
+                <rect x="234" y="200" width="9" height="9" rx="2" fill="#38bdf8"/><text x="247" y="208">Graph (Noisy)</text>
+                <rect x="340" y="200" width="9" height="9" rx="2" fill="#10b981"/><text x="353" y="208">Graph (Clean)</text>
+              </g>
+            </svg>
+            <div style="font-size:11.5px; color:var(--body); border-top:1px solid var(--line); padding-top:8px;">
+              <strong>+76.5 percentage points</strong> recall gain over 1-Bank Silo (16/17 vs 3/17 mules).
             </div>
           </div>
 
-          <!-- Right: 5-Seed Stability Table + Core Stack -->
-          <div style="display:flex; flex-direction:column; gap:14px;">
+          <!-- Right: Honest Clean vs Noisy 5-Seed Table + Caveats -->
+          <div style="display:flex; flex-direction:column; gap:12px;">
             <div class="panel">
-              <div class="panel-title"><span>Multi-Seed Reproducibility (5 Independent Graphs)</span><span class="chip chip-sim">npm test 6/6</span></div>
-              <table class="tbl">
+              <div class="p-hdr"><span>5 Seeds · Clean vs Realistic Noise (Exact Counts)</span><span class="chip chip-sim">HONEST AUDIT</span></div>
+              <table class="t">
                 <thead>
-                  <tr><th>Seed</th><th style="text-align:right">Prec</th><th style="text-align:right">Recall</th><th style="text-align:right">Silo R</th><th style="text-align:right">Merch FPR</th><th style="text-align:right">Naive FPR</th></tr>
+                  <tr><th>Seed</th><th style="text-align:right">Caught</th><th style="text-align:right">Clean P</th><th style="text-align:right">Noisy P (FP)</th><th style="text-align:right">Hub FP</th></tr>
                 </thead>
                 <tbody>
-                  <tr><td class="mono" style="color:var(--sky); font-weight:700">#42 *</td><td class="num" style="color:var(--emerald-l)">100.0%</td><td class="num">94.1%</td><td class="num" style="color:var(--amber)">17.6%</td><td class="num" style="color:var(--emerald-l)">0.0%</td><td class="num" style="color:#fb7185">66.7%</td></tr>
-                  <tr><td class="mono">#108</td><td class="num">88.9%</td><td class="num">94.1%</td><td class="num" style="color:var(--amber)">17.6%</td><td class="num" style="color:var(--emerald-l)">0.0%</td><td class="num" style="color:#fb7185">66.7%</td></tr>
-                  <tr><td class="mono">#256</td><td class="num" style="color:var(--emerald-l)">100.0%</td><td class="num">94.1%</td><td class="num" style="color:var(--amber)">17.6%</td><td class="num" style="color:var(--emerald-l)">0.0%</td><td class="num" style="color:#fb7185">66.7%</td></tr>
-                  <tr><td class="mono">#777</td><td class="num" style="color:var(--emerald-l)">100.0%</td><td class="num">94.1%</td><td class="num" style="color:var(--amber)">17.6%</td><td class="num" style="color:var(--emerald-l)">0.0%</td><td class="num" style="color:#fb7185">66.7%</td></tr>
-                  <tr><td class="mono">#999</td><td class="num" style="color:var(--emerald-l)">100.0%</td><td class="num">94.1%</td><td class="num" style="color:var(--amber)">17.6%</td><td class="num" style="color:var(--emerald-l)">0.0%</td><td class="num" style="color:#fb7185">66.7%</td></tr>
+                  <tr><td class="mono" style="color:var(--sky)">#42</td><td class="r">16/17</td><td class="r" style="color:var(--emerald-l)">100.0%</td><td class="r" style="color:var(--sky)">84.2% (3)</td><td class="r" style="color:var(--emerald-l)">0/6</td></tr>
+                  <tr><td class="mono">#108</td><td class="r">16/17</td><td class="r">88.9%</td><td class="r" style="color:var(--amber)">76.2% (5)</td><td class="r" style="color:var(--emerald-l)">0/6</td></tr>
+                  <tr><td class="mono">#256</td><td class="r">16/17</td><td class="r" style="color:var(--emerald-l)">100.0%</td><td class="r" style="color:var(--sky)">84.2% (3)</td><td class="r" style="color:var(--emerald-l)">0/6</td></tr>
+                  <tr><td class="mono">#777</td><td class="r">16/17</td><td class="r" style="color:var(--emerald-l)">100.0%</td><td class="r" style="color:var(--sky)">88.9% (2)</td><td class="r" style="color:var(--emerald-l)">0/6</td></tr>
+                  <tr><td class="mono">#999</td><td class="r">16/17</td><td class="r" style="color:var(--emerald-l)">100.0%</td><td class="r" style="color:var(--amber)">76.2% (5)</td><td class="r" style="color:var(--emerald-l)">0/6</td></tr>
                 </tbody>
               </table>
             </div>
 
-            <div class="panel" style="flex:1;">
-              <div class="panel-title"><span>Graph Algorithms & Engineering Stack</span></div>
-              <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; font-size:11.5px; color:var(--slate);">
-                <div style="background:rgba(15,23,42,0.9); border:1px solid var(--line); border-radius:8px; padding:9px 11px;"><strong style="color:var(--sky)">DFS Cycle Finder</strong><br/><span style="color:var(--muted); font-size:10.5px;">Detects 2–5 hop wash loops</span></div>
-                <div style="background:rgba(15,23,42,0.9); border:1px solid var(--line); border-radius:8px; padding:9px 11px;"><strong style="color:var(--emerald-l)">Temporal Dwell</strong><br/><span style="color:var(--muted); font-size:10.5px;">Flags rapid &lt;15m drain chains</span></div>
-                <div style="background:rgba(15,23,42,0.9); border:1px solid var(--line); border-radius:8px; padding:9px 11px;"><strong style="color:var(--amber)">BFS Min-Cut Freeze</strong><br/><span style="color:var(--muted); font-size:10.5px;">Time-respecting blast radius</span></div>
-                <div style="background:rgba(15,23,42,0.9); border:1px solid var(--line); border-radius:8px; padding:9px 11px;"><strong style="color:var(--violet)">Web Crypto SHA-256</strong><br/><span style="color:var(--muted); font-size:10.5px;">Zero-PII daily-salted tokens</span></div>
-              </div>
-              <div class="mono" style="font-size:10px; color:var(--dim); margin-top:10px;">React 19 · TypeScript (strict) · Vite 6 · Tailwind v4 · 110.9 kB gzipped · Vercel-ready</div>
+            <div class="panel" style="border-color:rgba(251,191,36,0.42); background:rgba(251,191,36,0.07);">
+              <div class="p-hdr" style="margin-bottom:6px; color:#fde68a;"><span>Why These Numbers Look High (Explicit Caveats)</span></div>
+              <ul class="clean" style="font-size:12px; gap:6px;">
+                <li><span class="b" style="background:var(--amber)"></span><div><strong>Small sample &amp; fixed rings:</strong> 4 planted rings share topology across seeds (<code>EXIT-D</code> scores 50 vs thresh 52), so 16/17 stays constant. Only background users randomize.</div></li>
+                <li><span class="b" style="background:var(--amber)"></span><div><strong>ML ROC-AUC (100% synthetic):</strong> Train seeds #1–#8 share the same generator family as test seeds — real bank AUC will be lower.</div></li>
+                <li><span class="b" style="background:var(--amber)"></span><div><strong>Two separate benchmarks:</strong> Demo graph (DFS cycles) = 16/17 (94.1%). 10K-txn fast pass (no DFS) = 10/12 rings (83.3%).</div></li>
+              </ul>
             </div>
           </div>
         </div>
       </div>
 
       <div class="ftr">
-        <span>* All tables & curves recompute live in browser · Disjoint train seeds (#1–#8) vs test seeds · Zero hardcoded metrics</span>
+        <span>Naive rules freeze 4/6 benign hubs (66.7% FPR, ₹17.29L) on Seed #42 · Noise mode adds 38 extra random transfers incl. late-night spikes</span>
         <strong>MuleLens · FIN06</strong>
       </div>
     </section>
 
-    <!-- =================================================================== -->
-    <!-- SLIDE 5 — MARKET & BUSINESS POTENTIAL (REAL NPCI UPI GROWTH!)       -->
-    <!-- =================================================================== -->
-    <section class="slide" id="slide-5">
-      <div class="slide-top-accent" style="background:linear-gradient(90deg,#f59e0b,#10b981,#38bdf8)"></div>
-      <div class="hdr">
+    <!-- SLIDE 5: MARKET, COMPETITION, PRICING & COLD-START -->
+    <section class="slide">
+      <div class="top-bar" style="background:linear-gradient(90deg,#fbbf24,#10b981,#38bdf8)"></div>
+      <div>
         <div class="hdr-meta">
-          <span class="kicker" style="color:#fbbf24"><span class="dot"></span>05 · Market & Business Potential</span>
-          <span class="page-badge">DECODEP HACKDAY 2.0 · FIN06 · 05 / 07</span>
+          <span class="kicker" style="color:#fde68a"><span class="dot"></span>05 · Market &amp; Business Potential</span>
+          <span class="pg-tag">DECODEP HACKDAY 2.0 · FIN06 · 05 / 07</span>
         </div>
-        <h1>UPI Grew +84% in 2 Years — Fraud Defense Must Keep Up</h1>
-        <p class="subtitle">Official NPCI volume growth is pushing instant-payment security from a "nice-to-have" into mandatory banking infrastructure.</p>
+        <h1>1,497 Mid-Tier Banks, Clear Pricing &amp; Cold-Start Strategy</h1>
+        <p class="sub">UPI reached 241.6B txns in FY26 (₹314.2L Cr, NPCI) — creating urgency for affordable, explainable mule defense beyond Tier-1 banks.</p>
       </div>
 
       <div class="body">
-        <div class="row-12-8">
-          <!-- Real NPCI UPI Growth Chart -->
-          <div class="panel" style="display:flex; flex-direction:column; justify-content:space-between;">
-            <div>
-              <div class="panel-title"><span>India UPI Annual Volume & Value (Official NPCI Data)</span><span class="chip chip-real">NPCI VERIFIED</span></div>
-              <svg viewBox="0 0 600 232" style="width:100%;">
-                <line x1="56" y1="30" x2="564" y2="30" stroke="rgba(148,163,184,0.12)" stroke-dasharray="3 3"/>
-                <line x1="56" y1="84" x2="564" y2="84" stroke="rgba(148,163,184,0.12)" stroke-dasharray="3 3"/>
-                <line x1="56" y1="138" x2="564" y2="138" stroke="rgba(148,163,184,0.12)" stroke-dasharray="3 3"/>
-                <line x1="56" y1="190" x2="564" y2="190" stroke="rgba(148,163,184,0.35)"/>
-
-                <!-- Bars: Volume in Billion -->
-                <rect x="96" y="103" width="96" height="87" rx="8" fill="url(#uGrad1)"/>
-                <text x="144" y="95" fill="#7dd3fc" font-size="13" font-weight="700" font-family="JetBrains Mono" text-anchor="middle">131.1B</text>
-                <text x="144" y="150" fill="#f8fafc" font-size="11" font-weight="600" font-family="JetBrains Mono" text-anchor="middle">₹200.0L Cr</text>
-                <text x="144" y="212" fill="#cbd5e1" font-size="12" font-weight="600" text-anchor="middle">FY 2023–24</text>
-
-                <rect x="256" y="67" width="96" height="123" rx="8" fill="url(#uGrad2)"/>
-                <text x="304" y="59" fill="#34d399" font-size="13" font-weight="700" font-family="JetBrains Mono" text-anchor="middle">185.9B (+42%)</text>
-                <text x="304" y="132" fill="#f8fafc" font-size="11" font-weight="600" font-family="JetBrains Mono" text-anchor="middle">₹260.6L Cr</text>
-                <text x="304" y="212" fill="#cbd5e1" font-size="12" font-weight="600" text-anchor="middle">FY 2024–25</text>
-
-                <rect x="416" y="30" width="96" height="160" rx="8" fill="url(#uGrad3)"/>
-                <text x="464" y="22" fill="#a78bfa" font-size="13" font-weight="700" font-family="JetBrains Mono" text-anchor="middle">241.6B (+30%)</text>
-                <text x="464" y="114" fill="#f8fafc" font-size="11" font-weight="600" font-family="JetBrains Mono" text-anchor="middle">₹314.2L Cr</text>
-                <text x="464" y="212" fill="#cbd5e1" font-size="12" font-weight="600" text-anchor="middle">FY 2025–26</text>
-
-                <defs>
-                  <linearGradient id="uGrad1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#0369a1"/></linearGradient>
-                  <linearGradient id="uGrad2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#34d399"/><stop offset="100%" stop-color="#047857"/></linearGradient>
-                  <linearGradient id="uGrad3" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#a78bfa"/><stop offset="100%" stop-color="#5b21b6"/></linearGradient>
-                </defs>
-              </svg>
-            </div>
-            <div style="display:flex; justify-content:space-between; align-items:center; background:rgba(15,23,42,0.85); border:1px solid var(--line); border-radius:10px; padding:10px 14px; font-size:11.5px;">
-              <span style="color:var(--muted)">FY26 Average Daily Load:</span>
-              <span class="mono" style="color:#34d399; font-weight:700;">662M txns / day (~7,662 txns / sec)</span>
+        <div class="g2">
+          <!-- Left: Competitive Positioning Table -->
+          <div class="panel">
+            <div class="p-hdr"><span>Competitive Positioning</span><span class="chip chip-est">MARKET MAP</span></div>
+            <table class="t" style="font-size:11.5px;">
+              <thead>
+                <tr><th>Capability</th><th>MuleLens</th><th>RBIH MuleHunter.AI</th><th>Legacy Rules</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Mid-tier plug-in</strong></td><td style="color:var(--emerald-l)">Yes (API + UI)</td><td>Growing rollout</td><td style="color:var(--red)">Heavy IT</td></tr>
+                <tr><td><strong>Merchant Shield</strong></td><td style="color:var(--emerald-l)">Explicit credits</td><td>Model-dependent</td><td style="color:var(--red)">High FPR</td></tr>
+                <tr><td><strong>Reason codes</strong></td><td style="color:var(--emerald-l)">Per-factor bar</td><td>Alert scores</td><td>Static rule hit</td></tr>
+                <tr><td><strong>Freeze blast cut</strong></td><td style="color:var(--emerald-l)">Simulated BFS</td><td style="color:var(--subtle)">Not primary</td><td style="color:var(--subtle)">None</td></tr>
+                <tr><td><strong>Role</strong></td><td style="color:var(--sky)"><strong>Complement</strong></td><td>National rail AI</td><td>Replace / layer</td></tr>
+              </tbody>
+            </table>
+            <div style="font-size:11.5px; color:var(--body); border-top:1px solid var(--line); padding-top:10px; margin-top:8px;">
+              <strong style="color:var(--emerald-l);">How We Solve Cold-Start:</strong> Bank #1 gets immediate standalone value from <strong>Merchant Shield + internal dwell/cycle scoring</strong>. Cross-bank lift compounds once 2+ banks join.
             </div>
           </div>
 
-          <!-- Right: Revenue Model -->
+          <!-- Right: Market Size + Indicative Pricing + Illustrative ROI -->
           <div style="display:flex; flex-direction:column; gap:12px;">
-            <div class="panel" style="border-left:4px solid var(--sky); padding:15px 18px;">
-              <div class="mono" style="font-size:9.5px; color:var(--sky); font-weight:700;">TIER 1 · USAGE API</div>
-              <div style="font-size:16px; font-weight:700; margin:4px 0;">Per-Check Consortium API</div>
-              <div style="font-size:11.5px; color:var(--muted);">Usage-based pricing per <code>/v1/consortium/risk-check</code> call before settling high-value payouts.</div>
+            <div class="panel">
+              <div class="p-hdr"><span>Target Market &amp; Indicative Pricing</span><span class="chip chip-est">HYPOTHESIS</span></div>
+              <div class="g3" style="gap:10px; margin-bottom:10px;">
+                <div style="background:var(--surface); border-radius:9px; padding:10px; border:1px solid var(--line);">
+                  <div class="mono" style="font-size:9.5px; color:var(--sky);">ADDRESSABLE</div>
+                  <div style="font-family:'Space Grotesk'; font-size:21px; font-weight:700; color:var(--white);">1,497</div>
+                  <div style="font-size:10.5px; color:var(--muted);">UCBs + RRBs + SFBs</div>
+                </div>
+                <div style="background:var(--surface); border-radius:9px; padding:10px; border:1px solid var(--line);">
+                  <div class="mono" style="font-size:9.5px; color:var(--emerald-l);">SAAS TIER</div>
+                  <div style="font-family:'Space Grotesk'; font-size:21px; font-weight:700; color:var(--white);">₹1.5L/mo</div>
+                  <div style="font-size:10.5px; color:var(--muted);">Mid-tier bank license</div>
+                </div>
+                <div style="background:var(--surface); border-radius:9px; padding:10px; border:1px solid var(--line);">
+                  <div class="mono" style="font-size:9.5px; color:var(--violet);">100 BANKS</div>
+                  <div style="font-family:'Space Grotesk'; font-size:21px; font-weight:700; color:var(--white);">₹18 Cr</div>
+                  <div style="font-size:10.5px; color:var(--muted);">Illustrative ARR goal</div>
+                </div>
+              </div>
+              <div style="font-size:12px; color:var(--body); line-height:1.42;">
+                <strong>Optional API tier:</strong> ₹0.25–₹1.00 / high-value risk-check call (PSPs/fintechs). <strong>Enterprise consortium pack:</strong> custom SLA + on-prem VPC.
+              </div>
             </div>
-            <div class="panel" style="border-left:4px solid var(--emerald-l); padding:15px 18px;">
-              <div class="mono" style="font-size:9.5px; color:var(--emerald-l); font-weight:700;">TIER 2 · B2B SAAS</div>
-              <div style="font-size:16px; font-weight:700; margin:4px 0;">Bank Platform Subscription</div>
-              <div style="font-size:11.5px; color:var(--muted);">Monthly license scaled by monitored active accounts — includes graph console, Merchant Shield & SAR export.</div>
-            </div>
-            <div class="panel" style="border-left:4px solid var(--violet); padding:15px 18px;">
-              <div class="mono" style="font-size:9.5px; color:var(--violet); font-weight:700;">TIER 3 · ENTERPRISE</div>
-              <div style="font-size:16px; font-weight:700; margin:4px 0;">Compliance & Dispute Pack</div>
-              <div style="font-size:11.5px; color:var(--muted);">RBAC, immutable appeal logs, dedicated cloud VPC & federated GNN calibration for banking networks.</div>
-            </div>
-            <div style="background:rgba(16,185,129,0.1); border:1px solid rgba(16,185,129,0.4); border-radius:10px; padding:11px 14px; font-size:11.5px; color:#6ee7b7; text-align:center; font-weight:600;">
-              Day-1 ROI: Cutting false merchant freezes pays back faster than fraud recovery alone.
+
+            <div class="panel" style="border-color:rgba(52,211,153,0.45); background:rgba(16,185,129,0.08);">
+              <div class="p-hdr" style="color:#6ee7b7; margin-bottom:6px;"><span>Simple Illustrative ROI Model (To Validate in Pilot)</span></div>
+              <p style="font-size:12.5px; color:var(--body); line-height:1.45;">
+                If a mid-tier bank pays <strong>₹1.5L/mo</strong>, breaking even requires either <strong>1 prevented mid-size scam (≥₹1.5L)</strong> OR avoiding roughly <strong>~30–50 analyst dispute hours &amp; merchant churn cases/month</strong>. Actual savings depend on each bank's fraud volume and ticket size.
+              </p>
             </div>
           </div>
         </div>
       </div>
 
       <div class="ftr">
-        <span>Source: NPCI & Ministry of Finance official FY24 (13,112.95 Cr), FY25 (18,586.60 Cr), FY26 (24,161.69 Cr) UPI data</span>
+        <span>Bank counts: RBI/PIB (1,457 UCBs, 28 RRBs, 12 SFBs) · UPI: NPCI FY26 (241.6B txns, ₹314.2L Cr) · Pricing &amp; ROI are pilot hypotheses</span>
         <strong>MuleLens · FIN06</strong>
       </div>
     </section>
 
-    <!-- =================================================================== -->
-    <!-- SLIDE 6 — SCALABILITY & FUTURE SCOPE (REAL 10K-TXN BENCHMARK!)      -->
-    <!-- =================================================================== -->
-    <section class="slide" id="slide-6">
-      <div class="slide-top-accent" style="background:linear-gradient(90deg,#38bdf8,#a78bfa,#10b981)"></div>
-      <div class="hdr">
+    <!-- SLIDE 6: SCALABILITY & PRODUCTION ARCHITECTURE -->
+    <section class="slide">
+      <div class="top-bar" style="background:linear-gradient(90deg,#38bdf8,#a78bfa,#10b981)"></div>
+      <div>
         <div class="hdr-meta">
-          <span class="kicker" style="color:#38bdf8"><span class="dot"></span>06 · Scalability & Future Scope</span>
-          <span class="page-badge">DECODEP HACKDAY 2.0 · FIN06 · 06 / 07</span>
+          <span class="kicker" style="color:#7dd3fc"><span class="dot"></span>06 · Scalability &amp; Future Scope</span>
+          <span class="pg-tag">DECODEP HACKDAY 2.0 · FIN06 · 06 / 07</span>
         </div>
-        <h1>Measured 478K txns/s Core — 62× Above India's Daily Avg UPI Rate</h1>
-        <p class="subtitle">Our single-threaded O(V+E) engine already outpaces average national throughput (7,662 txns/s) — here's how we harden it for peak production.</p>
+        <h1>Production Architecture &amp; Honest Benchmark Scope</h1>
+        <p class="sub">Single-pass scoring hits 20.9ms on 10K in-memory txns — network I/O, durable storage, cross-bank mTLS &amp; DFS cycles will dominate real latency.</p>
       </div>
 
       <div class="body">
-        <div class="panel" style="margin-bottom:14px; padding:16px 22px;">
-          <div class="panel-title"><span>Live Throughput Headroom (Log₁₀ Scale: 1K → 500K txns/s)</span><span class="chip chip-sim">MEASURED LIVE</span></div>
-          <div style="display:grid; gap:10px;">
+        <!-- Honest Throughput Comparison -->
+        <div class="panel" style="padding:14px 18px;">
+          <div class="p-hdr"><span>Context: National UPI Load vs. In-Memory Scoring Micro-Benchmark</span><span class="chip chip-est">DIFFERENT SCOPES</span></div>
+          <div style="display:grid; gap:9px; font-size:12.5px;">
             <div>
-              <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:4px;"><span>India UPI FY26 Average Rate (241.6B ÷ 365d) <span class="chip chip-real" style="margin-left:6px">NPCI</span></span><strong class="mono" style="color:#fbbf24">7,662 txns/sec</strong></div>
-              <div style="height:14px; background:#1e293b; border-radius:999px; overflow:hidden;"><div style="height:100%; width:33%; background:linear-gradient(90deg,#f59e0b,#fbbf24); border-radius:999px;"></div></div>
+              <div style="display:flex; justify-content:space-between; margin-bottom:3px;"><span>FY26 UPI Average Rate (241.6B ÷ 365d · NPCI)</span><strong class="mono" style="color:var(--amber)">7,662 txns/s</strong></div>
+              <div style="height:12px; background:#1e293b; border-radius:999px;"><div style="height:100%; width:20%; background:var(--amber); border-radius:999px;"></div></div>
             </div>
             <div>
-              <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:4px;"><span>MuleLens Prototype (1 Browser Thread, 10K-Txn Test) <span class="chip chip-sim" style="margin-left:6px">VERIFIED</span></span><strong class="mono" style="color:#34d399">478,792 txns/sec (20.9ms)</strong></div>
-              <div style="height:14px; background:#1e293b; border-radius:999px; overflow:hidden;"><div style="height:100%; width:99%; background:linear-gradient(90deg,#059669,#34d399,#38bdf8); border-radius:999px;"></div></div>
+              <div style="display:flex; justify-content:space-between; margin-bottom:3px;"><span>Illustrative UPI Peak Burst (3–5× avg, festival/salary hours)</span><strong class="mono" style="color:var(--red)">~25K–40K txns/s</strong></div>
+              <div style="height:12px; background:#1e293b; border-radius:999px;"><div style="height:100%; width:48%; background:var(--red); border-radius:999px;"></div></div>
+            </div>
+            <div>
+              <div style="display:flex; justify-content:space-between; margin-bottom:3px;"><span>Scoring-Only Micro-Benchmark (10K synthetic, <strong>no I/O / DB / DFS</strong>) — 10/12 rings (83.3%)</span><strong class="mono" style="color:var(--emerald-l)">20.9ms (478K/s)</strong></div>
+              <div style="height:12px; background:#1e293b; border-radius:999px;"><div style="height:100%; width:96%; background:linear-gradient(90deg,#10b981,#38bdf8); border-radius:999px;"></div></div>
             </div>
           </div>
-          <div style="font-size:10.5px; color:var(--muted); margin-top:8px;">Note: Real production systems add network I/O, DB durability & subgraph lookups — handled below via distributed Kafka/Flink + graph DB.</div>
         </div>
 
-        <div class="row-3">
-          <div class="panel" style="border-top:3px solid var(--emerald-l);">
-            <div class="mono" style="font-size:10px; color:var(--emerald-l); font-weight:700;">PHASE 1 · NOW (BUILT)</div>
-            <div style="font-family:'Space Grotesk'; font-size:18px; font-weight:700; margin:6px 0 10px;">Verified Prototype</div>
-            <ul class="feat-list">
-              <li><span class="bullet" style="background:var(--emerald-l)"></span><div>100% deterministic TS graph + ML scorer.</div></li>
-              <li><span class="bullet" style="background:var(--emerald-l)"></span><div>10K-txn live benchmark: 10/12 rings caught.</div></li>
-              <li><span class="bullet" style="background:var(--emerald-l)"></span><div>6/6 automated tests passing in CI.</div></li>
-              <li><span class="bullet" style="background:var(--emerald-l)"></span><div>Zero-backend Vercel static deploy.</div></li>
-            </ul>
-          </div>
-          <div class="panel" style="border-top:3px solid var(--sky);">
-            <div class="mono" style="font-size:10px; color:var(--sky); font-weight:700;">PHASE 2 · 3–6 MONTHS</div>
-            <div style="font-family:'Space Grotesk'; font-size:18px; font-weight:700; margin:6px 0 10px;">Streaming Bank Pilot</div>
-            <ul class="feat-list">
-              <li><span class="bullet" style="background:var(--sky)"></span><div>Kafka + Flink real-time event ingestion.</div></li>
-              <li><span class="bullet" style="background:var(--sky)"></span><div>Memgraph / Neo4j hot 1–2 hop scoring (&lt;100ms).</div></li>
-              <li><span class="bullet" style="background:var(--sky)"></span><div>mTLS signed <code>/v1/risk-check</code> API.</div></li>
-              <li><span class="bullet" style="background:var(--sky)"></span><div>Time-decayed Redis risk counters.</div></li>
-            </ul>
-          </div>
-          <div class="panel" style="border-top:3px solid var(--violet);">
-            <div class="mono" style="font-size:10px; color:var(--violet); font-weight:700;">PHASE 3 · 6–18 MONTHS</div>
-            <div style="font-family:'Space Grotesk'; font-size:18px; font-weight:700; margin:6px 0 10px;">Federated Consortium</div>
-            <ul class="feat-list">
-              <li><span class="bullet" style="background:var(--violet)"></span><div>Private Set Intersection (PSI) matching.</div></li>
-              <li><span class="bullet" style="background:var(--violet)"></span><div>Federated GNNs (raw graphs stay local).</div></li>
-              <li><span class="bullet" style="background:var(--violet)"></span><div>Automated seasonal drift recalibration.</div></li>
-              <li><span class="bullet" style="background:var(--violet)"></span><div>Closed-loop analyst appeal feedback.</div></li>
-            </ul>
-          </div>
+        <!-- Real Production Data-Flow Architecture Diagram -->
+        <div class="panel" style="padding:14px 18px;">
+          <div class="p-hdr" style="margin-bottom:8px;"><span>Target Production Data-Flow Architecture (Phase 2 → Phase 3)</span><span class="chip chip-sim">ROADMAP</span></div>
+          <svg viewBox="0 0 1120 132" style="width:100%; height:118px;">
+            <defs><marker id="pa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9z" fill="#38bdf8"/></marker></defs>
+            <line x1="205" y1="66" x2="232" y2="66" stroke="#38bdf8" stroke-width="2" marker-end="url(#pa)"/>
+            <line x1="430" y1="66" x2="457" y2="66" stroke="#38bdf8" stroke-width="2" marker-end="url(#pa)"/>
+            <line x1="655" y1="66" x2="682" y2="66" stroke="#38bdf8" stroke-width="2" marker-end="url(#pa)"/>
+            <line x1="880" y1="66" x2="907" y2="66" stroke="#38bdf8" stroke-width="2" marker-end="url(#pa)"/>
+
+            <rect x="6" y="16" width="198" height="100" rx="11" fill="#0f1b30" stroke="#fbbf24" stroke-width="1.4"/>
+            <text x="20" y="40" fill="#fde68a" font-family="JetBrains Mono" font-size="10" font-weight="700">BANK RAILS</text>
+            <text x="20" y="64" fill="#f8fafc" font-size="13" font-weight="700">UPI / IMPS / NEFT</text>
+            <text x="20" y="86" fill="#cbd5e1" font-size="10.5">HSM-keyed HMAC</text>
+            <text x="20" y="102" fill="#cbd5e1" font-size="10.5">(epoch key rotation)</text>
+
+            <rect x="234" y="16" width="194" height="100" rx="11" fill="#0f1b30" stroke="#38bdf8" stroke-width="1.4"/>
+            <text x="248" y="40" fill="#7dd3fc" font-family="JetBrains Mono" font-size="10" font-weight="700">INGESTION</text>
+            <text x="248" y="64" fill="#f8fafc" font-size="13" font-weight="700">Kafka + Flink</text>
+            <text x="248" y="86" fill="#cbd5e1" font-size="10.5">Windowed dwell &amp;</text>
+            <text x="248" y="102" fill="#cbd5e1" font-size="10.5">velocity aggregation</text>
+
+            <rect x="459" y="16" width="194" height="100" rx="11" fill="#0f1b30" stroke="#a78bfa" stroke-width="1.4"/>
+            <text x="473" y="40" fill="#ddd6fe" font-family="JetBrains Mono" font-size="10" font-weight="700">GRAPH + DECAY</text>
+            <text x="473" y="64" fill="#f8fafc" font-size="13" font-weight="700">Memgraph + Redis</text>
+            <text x="473" y="86" fill="#cbd5e1" font-size="10.5">Hot 1–2 hop subgraphs</text>
+            <text x="473" y="102" fill="#cbd5e1" font-size="10.5">Time-decayed scores</text>
+
+            <rect x="684" y="16" width="194" height="100" rx="11" fill="#0f1b30" stroke="#34d399" stroke-width="1.4"/>
+            <text x="698" y="40" fill="#6ee7b7" font-family="JetBrains Mono" font-size="10" font-weight="700">PRIVACY (PHASE 3)</text>
+            <text x="698" y="64" fill="#f8fafc" font-size="13" font-weight="700">PSI + Fed. GNN</text>
+            <text x="698" y="86" fill="#cbd5e1" font-size="10.5">Raw graphs stay local</text>
+            <text x="698" y="102" fill="#cbd5e1" font-size="10.5">mTLS signed API</text>
+
+            <rect x="909" y="16" width="204" height="100" rx="11" fill="#0f1b30" stroke="#fb7185" stroke-width="1.4"/>
+            <text x="923" y="40" fill="#fda4af" font-family="JetBrains Mono" font-size="10" font-weight="700">HUMAN OPS</text>
+            <text x="923" y="64" fill="#f8fafc" font-size="13" font-weight="700">Console &amp; 1930</text>
+            <text x="923" y="86" fill="#cbd5e1" font-size="10.5">Dual-approval freeze</text>
+            <text x="923" y="102" fill="#cbd5e1" font-size="10.5">Appeal &amp; audit trail</text>
+          </svg>
         </div>
       </div>
 
       <div class="ftr">
-        <span>In-memory single-thread benchmark proves algorithmic O(V+E) efficiency before distributed infrastructure overhead</span>
+        <span>Honest note: Scoring-only speed ≠ end-to-end payment SLA. Distributed pilot measures true p99 latency under real I/O &amp; mTLS.</span>
         <strong>MuleLens · FIN06</strong>
       </div>
     </section>
 
-    <!-- =================================================================== -->
-    <!-- SLIDE 7 — IF WE HAD MORE TIME (CLOSING KEYNOTE SLIDE)               -->
-    <!-- =================================================================== -->
-    <section class="slide" id="slide-7">
-      <div class="slide-top-accent" style="background:linear-gradient(90deg,#10b981,#38bdf8)"></div>
-      <div class="hdr">
+    <!-- SLIDE 7: IF WE HAD MORE TIME + REAL QR + LIVE LINKS + TEAM -->
+    <section class="slide">
+      <div class="top-bar" style="background:linear-gradient(90deg,#10b981,#38bdf8)"></div>
+      <div>
         <div class="hdr-meta">
-          <span class="kicker" style="color:#34d399"><span class="dot"></span>07 · If We Had More Time</span>
-          <span class="page-badge">DECODEP HACKDAY 2.0 · FIN06 · 07 / 07</span>
+          <span class="kicker" style="color:#6ee7b7"><span class="dot"></span>07 · If We Had More Time</span>
+          <span class="pg-tag">DECODEP HACKDAY 2.0 · FIN06 · 07 / 07</span>
         </div>
-        <h1>Four Focused Milestones to Take MuleLens to Production</h1>
-        <p class="subtitle">Honest engineering priorities — moving from a verified 24-hour prototype to bank-grade deployment.</p>
+        <h1>Next Engineering Milestones &amp; Live Demo Access</h1>
+        <p class="sub">Turning a clean 24-hour prototype into a bank-tested, regulator-ready pilot.</p>
       </div>
 
       <div class="body">
-        <div class="row-2" style="margin-bottom:16px;">
-          <div class="panel" style="display:flex; gap:14px; align-items:flex-start;">
-            <div class="mono" style="font-size:20px; font-weight:700; color:var(--sky); padding-top:2px;">01</div>
-            <div>
-              <div style="font-family:'Space Grotesk'; font-size:17px; font-weight:700; margin-bottom:4px;">Temporal GNN vs. Logistic Benchmark</div>
-              <p style="font-size:12px; color:var(--muted); line-height:1.48;">Train GraphSAGE & Temporal Graph Networks on 100K+ accounts / 1M+ edges with realistic 0.1% fraud class imbalance, keeping explainable SHAP reason codes.</p>
+        <div class="g-13-9">
+          <!-- Left: 4 Priorities -->
+          <div class="g2" style="gap:12px;">
+            <div class="panel" style="padding:15px 17px;">
+              <div class="mono" style="font-size:13px; font-weight:700; color:var(--sky); margin-bottom:4px;">01 · USER VALIDATION</div>
+              <div style="font-size:14px; font-weight:700; margin-bottom:5px;">5 Fraud-Analyst Interviews</div>
+              <p style="font-size:12px; color:var(--body); line-height:1.42;">Validate alert fatigue, dual-approval UX, and appeal turnaround SLAs with real UCB / fintech risk officers.</p>
+            </div>
+            <div class="panel" style="padding:15px 17px;">
+              <div class="mono" style="font-size:13px; font-weight:700; color:var(--emerald-l); margin-bottom:4px;">02 · REALISTIC DATA</div>
+              <div style="font-size:14px; font-weight:700; margin-bottom:5px;">PaySim / AMLSim Benchmark</div>
+              <p style="font-size:12px; color:var(--body); line-height:1.42;">Re-benchmark heuristic &amp; GNN models at 0.1% fraud prevalence with seasonal Diwali spikes and slow sleeper rings.</p>
+            </div>
+            <div class="panel" style="padding:15px 17px;">
+              <div class="mono" style="font-size:13px; font-weight:700; color:var(--amber); margin-bottom:4px;">03 · HARDENED API</div>
+              <div style="font-size:14px; font-weight:700; margin-bottom:5px;">Go / FastAPI + HSM HMAC</div>
+              <p style="font-size:12px; color:var(--body); line-height:1.42;">Measure real end-to-end p99 latency with Kafka/Redis decay, key rotation, rate limits, and 1930 webhook format.</p>
+            </div>
+            <div class="panel" style="padding:15px 17px;">
+              <div class="mono" style="font-size:13px; font-weight:700; color:var(--violet); margin-bottom:4px;">04 · PRIVACY UPGRADE</div>
+              <div style="font-size:14px; font-weight:700; margin-bottom:5px;">Private Set Intersection</div>
+              <p style="font-size:12px; color:var(--body); line-height:1.42;">Eliminate brute-forceable hashes completely via PSI + federated graph learning where raw edges never leave each bank.</p>
             </div>
           </div>
-          <div class="panel" style="display:flex; gap:14px; align-items:flex-start;">
-            <div class="mono" style="font-size:20px; font-weight:700; color:var(--emerald-l); padding-top:2px;">02</div>
-            <div>
-              <div style="font-family:'Space Grotesk'; font-size:17px; font-weight:700; margin-bottom:4px;">Real-World Dataset Calibration</div>
-              <p style="font-size:12px; color:var(--muted); line-height:1.48;">Stress-test against public AML benchmarks (PaySim / AMLSim) covering Diwali merchant surges, irregular gig payouts, and slow multi-week sleeper rings.</p>
+
+          <!-- Right: REAL SCANNABLE QR CODE + TEAM + LINKS -->
+          <div class="panel" style="display:flex; flex-direction:column; align-items:center; justify-content:space-between; text-align:center; border-color:rgba(56,189,248,0.5); padding:18px;">
+            <div class="p-hdr" style="width:100%; justify-content:center; color:var(--sky); margin-bottom:2px;">SCAN TO OPEN LIVE APP</div>
+            <img src="/assets/qr-mulelens.png" alt="QR code to https://mulelens.vercel.app/" style="width:168px; height:168px; border-radius:12px; background:#f8fafc; padding:8px; border:2px solid rgba(56,189,248,0.6);" />
+            <div style="width:100%; margin-top:8px;">
+              <div class="mono" style="font-size:12px; font-weight:700; color:var(--emerald-l);">https://mulelens.vercel.app/</div>
+              <div class="mono" style="font-size:10.5px; color:var(--muted); margin-top:3px;">github.com/abhijeetdubey22/MULELENS</div>
             </div>
-          </div>
-          <div class="panel" style="display:flex; gap:14px; align-items:flex-start;">
-            <div class="mono" style="font-size:20px; font-weight:700; color:var(--amber); padding-top:2px;">03</div>
-            <div>
-              <div style="font-family:'Space Grotesk'; font-size:17px; font-weight:700; margin-bottom:4px;">Production Go / FastAPI Service</div>
-              <p style="font-size:12px; color:var(--muted); line-height:1.48;">Replace the simulated endpoint with signed mTLS APIs, Redis time-decayed shared scores, rate limiting, and continuous p99 latency SLO monitoring.</p>
-            </div>
-          </div>
-          <div class="panel" style="display:flex; gap:14px; align-items:flex-start;">
-            <div class="mono" style="font-size:20px; font-weight:700; color:var(--violet); padding-top:2px;">04</div>
-            <div>
-              <div style="font-family:'Space Grotesk'; font-size:17px; font-weight:700; margin-bottom:4px;">Collaborative Multi-Bank RBAC</div>
-              <p style="font-size:12px; color:var(--muted); line-height:1.48;">Case ownership locking, dual-approval freezes to protect citizens, direct SAR filing exports, and full regulator-ready audit history.</p>
+            <div style="width:100%; border-top:1px solid var(--line); padding-top:8px; font-size:11.5px; color:var(--body);">
+              <strong>Abhijeet Dubey</strong> · Problem ID: <span class="mono" style="color:var(--sky)">FIN06</span>
             </div>
           </div>
         </div>
 
-        <!-- Executive Closing Banner -->
-        <div style="background:linear-gradient(115deg, rgba(16,185,129,0.16), rgba(56,189,248,0.14), rgba(15,23,42,0.92)); border:1.5px solid rgba(52,211,153,0.55); border-radius:16px; padding:22px 28px; display:flex; justify-content:space-between; align-items:center; gap:18px;">
-          <div>
-            <div style="font-family:'Space Grotesk'; font-size:24px; font-weight:700; letter-spacing:-0.02em;">Catch the Ring. Protect the Shop. Expose Zero Names.</div>
-            <div style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#7dd3fc; margin-top:7px;">
-              Live: <strong>https://mulelens.vercel.app/</strong> &nbsp;·&nbsp; Repo: <strong>github.com/abhijeetdubey22/MULELENS</strong>
-            </div>
-          </div>
-          <div style="text-align:right; flex-shrink:0;">
-            <div class="mono" style="font-size:13px; font-weight:700; color:var(--sky); padding:9px 16px; border-radius:10px; background:#050a14; border:1px solid rgba(56,189,248,0.55);">FIN06 · MULELENS</div>
-            <div class="mono" style="font-size:9.5px; color:var(--muted); margin-top:5px;">DECODEP HACKDAY 2.0</div>
-          </div>
+        <div style="background:linear-gradient(110deg, rgba(16,185,129,0.16), rgba(56,189,248,0.14)); border:1.5px solid rgba(52,211,153,0.55); border-radius:13px; padding:14px 24px; display:flex; justify-content:space-between; align-items:center;">
+          <div style="font-family:'Space Grotesk'; font-size:21px; font-weight:700;">Catch the Ring. Protect the Shop. Minimize Exposure.</div>
+          <div class="mono" style="font-size:12px; font-weight:700; color:var(--sky); padding:7px 14px; border-radius:8px; background:#070d19; border:1px solid rgba(56,189,248,0.55);">DECODEP HACKDAY 2.0</div>
         </div>
       </div>
 
       <div class="ftr">
-        <span>100% synthetic demo data · Real RBI, NPCI & I4C figures cited on Slides 1, 5 & 6 · Thank you, Judges!</span>
+        <span>All public stats verified (RBI, NPCI, I4C/MHA, PIB) · Synthetic app benchmarks labeled explicitly · Thank you, Judges!</span>
         <strong>MuleLens · FIN06</strong>
       </div>
     </section>
@@ -871,23 +791,21 @@
     const params = new URLSearchParams(location.search);
     if (params.get('export') === '1') {
       document.body.style.padding = '0';
-      document.body.style.background = '#050a14';
+      document.body.style.background = '#070d19';
       const hud = document.querySelector('.hud');
       if (hud) hud.style.display = 'none';
       const deck = document.querySelector('.deck');
-      if (deck) { deck.style.width = '1280px'; deck.style.gap = '0'; }
+      if (deck) deck.style.width = '1280px';
       slides.forEach((s) => {
         s.style.borderRadius = '0';
         s.style.border = 'none';
         s.style.width = '1280px';
         s.style.height = '720px';
-        s.style.boxShadow = 'none';
       });
     }
     const forced = params.get('slide');
     if (forced) {
-      const n = Math.max(1, Math.min(slides.length, parseInt(forced, 10) || 1));
-      cur = n - 1;
+      cur = Math.max(0, Math.min(slides.length - 1, (parseInt(forced, 10) || 1) - 1));
       slides.forEach((s, i) => s.classList.toggle('active', i === cur));
       document.getElementById('pg').textContent = `${cur + 1} / ${slides.length}`;
     }

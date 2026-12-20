@@ -3,12 +3,13 @@ import type { Account, AccountScore, BankId } from './types';
 export interface ConsortiumRiskPayload {
   endpoint: string;
   requestId: string;
-  privacyStandard: 'DPIP-Lite v1.0 (Zero-PII)';
+  privacyStandard: 'DPIP-Lite v1.0 (Pseudonymised Minimal-Data)';
   request: {
     queryingBank: BankId;
     saltedTokenHash: string;
-    hmacAlgorithm: 'SHA-256 (salted daily epoch)';
-    piiIncluded: false;
+    hmacAlgorithm: 'HMAC-SHA-256 (HSM-rotated epoch key)';
+    rawPiiIncluded: false;
+    note: string;
   };
   response: {
     status: 'OK';
@@ -67,12 +68,13 @@ export function buildConsortiumApiPreview(
   return {
     endpoint: 'POST /v1/consortium/risk-check',
     requestId: `req_${account.tokenHash.slice(-4).toLowerCase()}_9f2a`,
-    privacyStandard: 'DPIP-Lite v1.0 (Zero-PII)',
+    privacyStandard: 'DPIP-Lite v1.0 (Pseudonymised Minimal-Data)',
     request: {
       queryingBank,
       saltedTokenHash: shaToken,
-      hmacAlgorithm: 'SHA-256 (salted daily epoch)',
-      piiIncluded: false,
+      hmacAlgorithm: 'HMAC-SHA-256 (HSM-rotated epoch key)',
+      rawPiiIncluded: false,
+      note: 'Prototype uses local SHA-256; prod upgrades to keyed HMAC + PSI (DPDP-aware)',
     },
     response: {
       status: 'OK',

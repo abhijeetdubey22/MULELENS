@@ -120,9 +120,9 @@ export function InspectorPanel({
             </p>
           </div>
           <div className="border-t border-slate-800 pt-2">
-            <div className="mb-0.5 font-semibold text-emerald-300">2. Our Fix (Zero PII)</div>
+            <div className="mb-0.5 font-semibold text-emerald-300">2. Our Fix (Minimal Data)</div>
             <p className="text-[11px] text-slate-400">
-              Banks share only scrambled ID codes — never names. MuleLens links the hidden path and keeps real shops green.
+              Banks share only pseudonymised ID tokens — never names or balances. MuleLens links the hidden path and keeps real shops green.
             </p>
           </div>
           <div className="border-t border-slate-800 pt-2">

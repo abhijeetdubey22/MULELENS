@@ -237,7 +237,7 @@ export function ScaleApiLab({
             </pre>
             <p className="mt-2 flex items-center gap-1.5 text-[10px] text-emerald-300">
               <ShieldCheck className="h-3.5 w-3.5 shrink-0" />
-              Real Web Crypto SHA-256 digest — zero customer names, PAN/Aadhaar, account numbers, or raw balances cross bank walls.
+              Prototype Web Crypto SHA-256 pseudonymised alias (no names/PAN/balances). Note: under DPDP, hashes remain personal data — prod upgrades to HSM-keyed HMAC + PSI.
             </p>
           </section>
 
